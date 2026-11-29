@@ -207,7 +207,7 @@ cdifd:CDIFadditionalPropertyShape a sh:NodeShape ;
             sh:minCount 0 ;
             sh:path schema:url ;
             sh:pattern "^https?:\\/\\/[^\\s]+$" ;
-            sh:severity sh:info ],
+            sh:severity sh:Info ],
         [ sh:minCount 1 ;
             sh:or ( [ sh:nodeKind sh:IRI ] [ sh:datatype xsd:string ;
                         sh:minLength 5 ] [ sh:class schema:DefinedTerm ] ) ;
