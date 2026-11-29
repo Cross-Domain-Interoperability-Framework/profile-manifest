@@ -4,27 +4,48 @@
     "dcterms": "http://purl.org/dc/terms/",
     "ex": "https://example.org/",
     "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
-    "cdif": "https://cdif.org/0.1/"
+    "cdif": "https://w3id.org/cdif/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
   },
   "@id": "ex:dataset/ct-scan-slices",
   "@type": [
     "schema:Dataset"
   ],
   "schema:name": "X-ray CT reconstruction — slice stack",
+  "schema:identifier": [
+    {
+      "@type": [
+        "schema:PropertyValue"
+      ],
+      "schema:propertyID": {
+        "@id": "https://registry.identifiers.org/registry/doi"
+      },
+      "schema:value": "doi:10.5555/ct-scan-slices",
+      "schema:url": "https://doi.org/10.5555/ct-scan-slices"
+    }
+  ],
+  "schema:dateModified": "2026-06-01",
+  "schema:license": [
+    "https://creativecommons.org/licenses/by/4.0/"
+  ],
   "schema:description": "Pattern 2, static case: many files of ONE content type, format and data structure. The structure is described once and applies to every file; the files are reached through a URL template rather than enumerated. The set is closed — 1024 slices, stated as a count. Contrast 04, where the set stays open.",
   "schema:subjectOf": {
+    "@id": "ex:dataset/ct-scan-slices-record",
     "@type": [
-      "schema:DataCatalog"
+      "schema:Dataset"
     ],
+    "schema:additionalType": [
+      {
+        "@id": "dcat:CatalogRecord"
+      }
+    ],
+    "schema:about": {
+      "@id": "ex:dataset/ct-scan-slices"
+    },
     "dcterms:conformsTo": [
       {
         "@id": "https://w3id.org/cdif/core/2.0"
-      },
-      {
-        "@id": "https://w3id.org/cdif/discovery/2.0"
-      },
-      {
-        "@id": "https://w3id.org/cdif/data_description/2.0"
       },
       {
         "@id": "https://w3id.org/cdif/data_structure/2.0"
@@ -48,7 +69,57 @@
         "@type": [
           "cdi:DimensionalDataStructure"
         ],
-        "schema:description": "2048 x 2048 uint16 attenuation grid, identical in every file."
+        "schema:description": "2048 x 2048 uint16 attenuation grid, identical in every file.",
+        "cdi:has_DataStructureComponent": [
+          {
+            "@id": "ex:structure/ct-slice/comp/row",
+            "@type": [
+              "cdi:DimensionComponent"
+            ],
+            "cdif:isDefinedBy_Variable": {
+              "@id": "ex:structure/ct-slice/rv/row",
+              "@type": [
+                "cdi:RepresentedVariable"
+              ],
+              "cdif:name": [
+                "row"
+              ],
+              "cdif:hasIntendedDataType": "xsd:nonNegativeInteger"
+            }
+          },
+          {
+            "@id": "ex:structure/ct-slice/comp/column",
+            "@type": [
+              "cdi:DimensionComponent"
+            ],
+            "cdif:isDefinedBy_Variable": {
+              "@id": "ex:structure/ct-slice/rv/column",
+              "@type": [
+                "cdi:RepresentedVariable"
+              ],
+              "cdif:name": [
+                "column"
+              ],
+              "cdif:hasIntendedDataType": "xsd:nonNegativeInteger"
+            }
+          },
+          {
+            "@id": "ex:structure/ct-slice/comp/attenuation",
+            "@type": [
+              "cdi:MeasureComponent"
+            ],
+            "cdif:isDefinedBy_Variable": {
+              "@id": "ex:structure/ct-slice/rv/attenuation",
+              "@type": [
+                "cdi:RepresentedVariable"
+              ],
+              "cdif:name": [
+                "attenuation"
+              ],
+              "cdif:hasIntendedDataType": "xsd:unsignedShort"
+            }
+          }
+        ]
       },
       "schema:potentialAction": [
         {

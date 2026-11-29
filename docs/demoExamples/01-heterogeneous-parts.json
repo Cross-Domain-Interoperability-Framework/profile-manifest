@@ -2,18 +2,42 @@
   "@context": {
     "schema": "http://schema.org/",
     "dcterms": "http://purl.org/dc/terms/",
-    "ex": "https://example.org/"
+    "ex": "https://example.org/",
+    "dcat": "http://www.w3.org/ns/dcat#"
   },
   "@id": "ex:dataset/soil-survey-2024",
   "@type": [
     "schema:Dataset"
   ],
   "schema:name": "Regional soil survey 2024 — complete package",
+  "schema:identifier": [
+    {
+      "@type": [
+        "schema:PropertyValue"
+      ],
+      "schema:propertyID": {
+        "@id": "https://registry.identifiers.org/registry/doi"
+      },
+      "schema:value": "doi:10.5555/soil-survey-2024",
+      "schema:url": "https://doi.org/10.5555/soil-survey-2024"
+    }
+  ],
+  "schema:dateModified": "2026-06-01",
+  "schema:url": "https://example.org/dataset/soil-survey-2024",
   "schema:description": "Pattern 1: a Dataset whose parts are separate Resources, each independently accessible with its own distribution, and each a different kind of thing — measurements, a codebook, a methods document, a quality report, a browse image. No single distribution gives you the whole dataset; together they are the complete intellectual package. Parts are typed to say what they are: schema:Dataset for the data, schema:CreativeWork for the documents, schema:MediaObject for the browse image.",
   "schema:subjectOf": {
+    "@id": "ex:dataset/soil-survey-2024-record",
     "@type": [
-      "schema:DataCatalog"
+      "schema:Dataset"
     ],
+    "schema:additionalType": [
+      {
+        "@id": "dcat:CatalogRecord"
+      }
+    ],
+    "schema:about": {
+      "@id": "ex:dataset/soil-survey-2024"
+    },
     "dcterms:conformsTo": [
       {
         "@id": "https://w3id.org/cdif/core/2.0"
@@ -22,7 +46,7 @@
         "@id": "https://w3id.org/cdif/discovery/2.0"
       },
       {
-        "@id": "https://w3id.org/cdif/data_description/2.0"
+        "@id": "https://w3id.org/cdif/manifest/2.0"
       }
     ]
   },
@@ -41,6 +65,22 @@
         "schema:Dataset"
       ],
       "schema:name": "Horizon measurements",
+      "schema:identifier": [
+        {
+          "@type": [
+            "schema:PropertyValue"
+          ],
+          "schema:propertyID": {
+            "@id": "https://registry.identifiers.org/registry/doi"
+          },
+          "schema:value": "doi:10.5555/soil-survey-2024.measurements",
+          "schema:url": "https://doi.org/10.5555/soil-survey-2024.measurements"
+        }
+      ],
+      "schema:dateModified": "2026-06-01",
+      "schema:license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
       "schema:description": "The core data: one row per soil horizon.",
       "schema:distribution": [
         {
