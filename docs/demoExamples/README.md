@@ -1,17 +1,35 @@
 # Aggregate-resource patterns — CDIF scaffolding examples
 
-Ten JSON-LD records, one per pattern in
+Eleven JSON-LD records, one per pattern in
 [`../KindsOfAggregateResources.md`](../KindsOfAggregateResources.md).
 Each shows **how the pattern is expressed** in CDIF — the entities and
 properties that carry the distinction — not a realistic record. Values
 are placeholders; the structure is the point.
 
-All ten validate:
+Each record is a CDIF Core record: a `schema:subjectOf` catalog record
+(`schema:Dataset` with `additionalType` `dcat:CatalogRecord`, an `@id`
+and `schema:about`), and the dataset's identifier, `dateModified`,
+license or conditions of access, and `url` or distribution. Its
+`dcterms:conformsTo` lists exactly the profiles its content is detected
+as using, so the declared and detected conformance agree.
+
+Only the four records with `schema:hasPart` (01, 02, 05, 07) are
+manifests, and they validate against the manifest schema:
 
 ```bash
 python FrameAndValidate.py docs/demoExamples/01-heterogeneous-parts.json \
-    --validate --schema cdifManifestStructuredSchema.json \
+    -v --schema cdifManifestStructuredSchema.json \
     --frame cdifManifest-frame.jsonld
+```
+
+The other seven are the contrasting patterns. They claim Core, and
+whatever else their content uses, but not the manifest profile, so the
+manifest schema (which requires that claim) does not apply to them.
+Check any of the eleven against the profiles it declares with the
+validation repository's `ConformanceValidate.py`:
+
+```bash
+python ../validation/ConformanceValidate.py docs/demoExamples --source local
 ```
 
 ## The set

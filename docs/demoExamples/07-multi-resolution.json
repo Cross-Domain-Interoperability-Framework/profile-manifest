@@ -10,20 +10,43 @@
     "schema:Dataset"
   ],
   "schema:name": "Climate normals at four aggregations",
+  "schema:identifier": [
+    {
+      "@type": [
+        "schema:PropertyValue"
+      ],
+      "schema:propertyID": {
+        "@id": "https://registry.identifiers.org/registry/doi"
+      },
+      "schema:value": "doi:10.5555/climate-normals",
+      "schema:url": "https://doi.org/10.5555/climate-normals"
+    }
+  ],
+  "schema:dateModified": "2026-06-01",
+  "schema:license": [
+    "https://creativecommons.org/licenses/by/4.0/"
+  ],
+  "schema:url": "https://example.org/dataset/climate-normals",
   "schema:description": "Pattern 5: the same content at different granularities. NOT the same as pattern 4 — information content genuinely differs between levels, because coarser aggregation loses detail. So these are hasPart Datasets, each with its own temporal resolution and its own variables, rather than interchangeable distributions of one thing. A consumer choosing between them is choosing what to measure, not what to download.",
   "schema:subjectOf": {
+    "@id": "ex:dataset/climate-normals-record",
     "@type": [
-      "schema:DataCatalog"
+      "schema:Dataset"
     ],
+    "schema:additionalType": [
+      {
+        "@id": "dcat:CatalogRecord"
+      }
+    ],
+    "schema:about": {
+      "@id": "ex:dataset/climate-normals"
+    },
     "dcterms:conformsTo": [
       {
         "@id": "https://w3id.org/cdif/core/2.0"
       },
       {
-        "@id": "https://w3id.org/cdif/discovery/2.0"
-      },
-      {
-        "@id": "https://w3id.org/cdif/data_description/2.0"
+        "@id": "https://w3id.org/cdif/manifest/2.0"
       }
     ]
   },
@@ -34,6 +57,22 @@
         "schema:Dataset"
       ],
       "schema:name": "Daily normals",
+      "schema:identifier": [
+        {
+          "@type": [
+            "schema:PropertyValue"
+          ],
+          "schema:propertyID": {
+            "@id": "https://registry.identifiers.org/registry/doi"
+          },
+          "schema:value": "doi:10.5555/climate-normals.daily",
+          "schema:url": "https://doi.org/10.5555/climate-normals.daily"
+        }
+      ],
+      "schema:dateModified": "2026-06-01",
+      "schema:license": [
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
       "dcterms:temporal": "P1D",
       "schema:distribution": [
         {
@@ -53,6 +92,22 @@
         "schema:Dataset"
       ],
       "schema:name": "Monthly normals",
+      "schema:identifier": [
+        {
+          "@type": [
+            "schema:PropertyValue"
+          ],
+          "schema:propertyID": {
+            "@id": "https://registry.identifiers.org/registry/doi"
+          },
+          "schema:value": "doi:10.5555/climate-normals.monthly",
+          "schema:url": "https://doi.org/10.5555/climate-normals.monthly"
+        }
+      ],
+      "schema:dateModified": "2026-06-01",
+      "schema:license": [
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
       "dcterms:temporal": "P1M",
       "schema:description": "Derived from the daily series; daily extremes are not recoverable from this level.",
       "schema:distribution": [
@@ -73,6 +128,22 @@
         "schema:Dataset"
       ],
       "schema:name": "Annual normals",
+      "schema:identifier": [
+        {
+          "@type": [
+            "schema:PropertyValue"
+          ],
+          "schema:propertyID": {
+            "@id": "https://registry.identifiers.org/registry/doi"
+          },
+          "schema:value": "doi:10.5555/climate-normals.annual",
+          "schema:url": "https://doi.org/10.5555/climate-normals.annual"
+        }
+      ],
+      "schema:dateModified": "2026-06-01",
+      "schema:license": [
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
       "dcterms:temporal": "P1Y",
       "schema:distribution": [
         {

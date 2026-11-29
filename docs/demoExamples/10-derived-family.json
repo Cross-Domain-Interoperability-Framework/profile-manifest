@@ -3,24 +3,47 @@
     "schema": "http://schema.org/",
     "dcterms": "http://purl.org/dc/terms/",
     "ex": "https://example.org/",
-    "prov": "http://www.w3.org/ns/prov#"
+    "prov": "http://www.w3.org/ns/prov#",
+    "dcat": "http://www.w3.org/ns/dcat#"
   },
   "@id": "ex:dataset/xas-normalised",
   "@type": [
     "schema:Dataset"
   ],
   "schema:name": "Normalised XAS spectra",
+  "schema:identifier": [
+    {
+      "@type": [
+        "schema:PropertyValue"
+      ],
+      "schema:propertyID": {
+        "@id": "https://registry.identifiers.org/registry/doi"
+      },
+      "schema:value": "doi:10.5555/xas-normalised",
+      "schema:url": "https://doi.org/10.5555/xas-normalised"
+    }
+  ],
+  "schema:dateModified": "2026-06-02",
+  "schema:license": [
+    "https://creativecommons.org/licenses/by/4.0/"
+  ],
   "schema:description": "A processing chain: raw spectra to background-corrected to normalised. Each step is a distinct dataset because the information content genuinely changes — unlike pattern 4, where the content is identical and only the encoding differs. The chain is carried by prov:wasGeneratedBy on a CreateAction whose schema:object is the input, so each link records not just WHAT it came from but what was done to it.",
   "schema:subjectOf": {
+    "@id": "ex:dataset/xas-normalised-record",
     "@type": [
-      "schema:DataCatalog"
+      "schema:Dataset"
     ],
+    "schema:additionalType": [
+      {
+        "@id": "dcat:CatalogRecord"
+      }
+    ],
+    "schema:about": {
+      "@id": "ex:dataset/xas-normalised"
+    },
     "dcterms:conformsTo": [
       {
         "@id": "https://w3id.org/cdif/core/2.0"
-      },
-      {
-        "@id": "https://w3id.org/cdif/discovery/2.0"
       },
       {
         "@id": "https://w3id.org/cdif/provenance/2.0"
@@ -31,6 +54,7 @@
     {
       "@id": "ex:activity/normalise",
       "@type": [
+        "schema:Action",
         "schema:CreateAction",
         "prov:Activity"
       ],
@@ -41,6 +65,11 @@
         "@type": [
           "schema:Thing",
           "schema:SoftwareApplication"
+        ],
+        "schema:additionalType": [
+          {
+            "@id": "https://www.wikidata.org/entity/Q7397"
+          }
         ],
         "schema:name": "Larch",
         "schema:version": "0.9.71"
@@ -55,6 +84,7 @@
           {
             "@id": "ex:activity/correct",
             "@type": [
+              "schema:Action",
               "schema:CreateAction",
               "prov:Activity"
             ],

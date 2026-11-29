@@ -4,18 +4,44 @@
     "dcterms": "http://purl.org/dc/terms/",
     "prov": "http://www.w3.org/ns/prov#",
     "spdx": "http://spdx.org/rdf/terms#",
-    "ex": "https://example.org/"
+    "ex": "https://example.org/",
+    "dcat": "http://www.w3.org/ns/dcat#"
   },
   "@id": "ex:subset/ocean-cube/20260614T093102Z",
   "@type": [
     "schema:Dataset"
   ],
   "schema:name": "Ocean reanalysis — North Atlantic temperature, 2015-2020",
+  "schema:identifier": [
+    {
+      "@type": [
+        "schema:PropertyValue"
+      ],
+      "schema:propertyID": {
+        "@id": "https://registry.identifiers.org/registry/doi"
+      },
+      "schema:value": "doi:10.5555/subset.ocean-cube.20260614T093102Z",
+      "schema:url": "https://doi.org/10.5555/subset.ocean-cube.20260614T093102Z"
+    }
+  ],
+  "schema:dateModified": "2026-06-14",
+  "schema:license": [
+    "https://creativecommons.org/licenses/by/4.0/"
+  ],
   "schema:description": "A citable record for one subset of the data cube in 08-webapi-query-subsets.json. Where 08 describes the service and what can be varied, this describes one result that was actually retrieved and used, so an analysis can cite it. Three things make that possible: an @id of its own, prov:wasDerivedFrom naming the source, and prov:wasGeneratedBy recording the request that produced it. NOTE THE CEILING: the checksum lets a later reader DETECT that re-issuing the request returned something different; it does not let them recover the original bytes. Genuine reproducibility additionally requires the source service to be versioned or timestamped, which is a property of the service and not of this record. See CDIF-ManifestProfile202608.md section 3.11.",
   "schema:subjectOf": {
+    "@id": "ex:subset/ocean-cube/20260614T093102Z-record",
     "@type": [
-      "schema:DataCatalog"
+      "schema:Dataset"
     ],
+    "schema:additionalType": [
+      {
+        "@id": "dcat:CatalogRecord"
+      }
+    ],
+    "schema:about": {
+      "@id": "ex:subset/ocean-cube/20260614T093102Z"
+    },
     "dcterms:conformsTo": [
       {
         "@id": "https://w3id.org/cdif/core/2.0"
@@ -91,7 +117,7 @@
           "schema:value": "netcdf"
         }
       ],
-      "prov:used": [
+      "schema:object": [
         {
           "@id": "ex:dataset/ocean-cube"
         }

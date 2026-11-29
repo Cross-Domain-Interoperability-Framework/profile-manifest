@@ -11,11 +11,35 @@
     "dcat:DatasetSeries"
   ],
   "schema:name": "Monitoring station — daily files (accumulating)",
+  "schema:identifier": [
+    {
+      "@type": [
+        "schema:PropertyValue"
+      ],
+      "schema:propertyID": {
+        "@id": "https://registry.identifiers.org/registry/doi"
+      },
+      "schema:value": "doi:10.5555/station-daily",
+      "schema:url": "https://doi.org/10.5555/station-daily"
+    }
+  ],
+  "schema:license": [
+    "https://creativecommons.org/licenses/by/4.0/"
+  ],
   "schema:description": "Pattern 2, open-ended case: identity is stable, contents are not. At any moment there is a definable set of parts, but the set is not closed and parts arrive asynchronously. NOTE: the two properties this pattern most needs — dcat:DatasetSeries typing and dcterms:accrualPeriodicity — are NOT defined by any CDIF building block. They are used here from DCAT/DCTERMS because CDIF validation is open-world, and are flagged in README.md as a gap.",
   "schema:subjectOf": {
+    "@id": "ex:dataset/station-daily-record",
     "@type": [
-      "schema:DataCatalog"
+      "schema:Dataset"
     ],
+    "schema:additionalType": [
+      {
+        "@id": "dcat:CatalogRecord"
+      }
+    ],
+    "schema:about": {
+      "@id": "ex:dataset/station-daily"
+    },
     "dcterms:conformsTo": [
       {
         "@id": "https://w3id.org/cdif/core/2.0"
