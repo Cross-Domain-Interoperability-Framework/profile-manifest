@@ -41,7 +41,7 @@
       "schema:roleName": "Researcher"
     }
   ],
-  "schema:creator": {
+  "schema:creator": [{
     "@id": "https://orcid.org/0000-0002-8118-730X",
     "@type": [
       "schema:Person"
@@ -49,7 +49,7 @@
     "schema:email": "W.Rickard@curtin.edu.au",
     "schema:identifier": "https://orcid.org/0000-0002-8118-730X",
     "schema:name": "Rickard, William"
-  },
+  }],
   "schema:dateModified": "2025-01-27",
   "schema:datePublished": "2025-01-27",
   "schema:description": "Ion mapping of particles of OREX-501070-0 via Time of flight mass spectrometry (ToF-SIMS). The dataset comprises ion maps of particles in positive ion and negative ion mapping mode.",

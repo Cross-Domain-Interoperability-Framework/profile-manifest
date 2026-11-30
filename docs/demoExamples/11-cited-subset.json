@@ -54,12 +54,12 @@
       }
     ]
   },
-  "schema:creator": {
+  "schema:creator": [{
     "@type": [
       "schema:Person"
     ],
     "schema:name": "Missing"
-  },
+  }],
   "prov:wasDerivedFrom": [
     {
       "@id": "ex:dataset/ocean-cube",
