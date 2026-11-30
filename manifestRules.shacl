@@ -173,7 +173,7 @@ cdifd:CDIFManifestConformsToShape a sh:NodeShape ;
             ?this a schema:Dataset ;
              schema:about ?parent ;
              schema:additionalType ?at .
-             FILTER( ?at = <http://www.w3.org/ns/dcat#CatalogRecord> || STR(?at) = "dcat:CatalogRecord" )
+             FILTER( ?at = <http://www.w3.org/ns/dcat#CatalogRecord> )
             }
         """ ] .
 
@@ -191,14 +191,14 @@ cdifd:CDIFManifestShape a sh:NodeShape ;
               MINUS {
                 ?this schema:about ?x .
                 ?this schema:additionalType ?at .
-                FILTER( ?at = <http://www.w3.org/ns/dcat#CatalogRecord> || STR(?at) = "dcat:CatalogRecord" )
+                FILTER( ?at = <http://www.w3.org/ns/dcat#CatalogRecord> )
               }
             }
           """ ] .
 
 cdifd:CDIFadditionalPropertyShape a sh:NodeShape ;
     sh:message "The propertyID identifies the kind of property represented by the variable. a propertyID must be a uri reference, a name string, or a schema:DefinedTerm",
-        "the context of an identifier, the PropertyValue provides the identifeir value string-- either as a schema:value or a url. The value can be either a full URI or identifier token part of URI if a url is provided. url value must be a resolvable URI that identifies the resoruce." ;
+        "the context of an identifier, the PropertyValue provides the identifier value string-- either as a schema:value or a url. The value can be either a full URI or identifier token part of URI if a url is provided. url value must be a resolvable URI that identifies the resource." ;
     sh:property [ sh:message "a value for the additional property must be provided." ;
             sh:minCount 1 ;
             sh:path schema:value ],
