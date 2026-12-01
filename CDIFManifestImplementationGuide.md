@@ -89,20 +89,26 @@ A bundle distribution is marked **positively**, by including `schema:Collection`
 - Description of the file content. Type: string
 ### schema:encodingFormat
 - Type(s) of the media object. type: array of string. MIME type is expected, other classifiers  may be included
-### schema:size
-- File size as a schema:QuantitativeValue value, with a numeric value and unit of measure: type: schema:QuantitativeValue.
+### schema:contentSize
+- File size of the component, preferably a byte count (e.g. "245000"); a size with a unit such as "2.5 MB" is accepted. type: string. The same property as a distribution's file size in the Core profile. Earlier drafts used schema:size, a schema:QuantitativeValue; that is no longer part of the profile.
+### schema:width
+- For a raster file, its width in pixels. type: [schema:QuantitativeValue](#schemaquantitativevalue).
+### schema:height
+- For a raster file, its height in pixels. type: [schema:QuantitativeValue](#schemaquantitativevalue).
 ### schema:about
 - For metadata sidecar files, references the data file this metadata describes. type: array of object reference to the @id of the data file described by this sidecar.
 ### spdx:checksum
 - checksum object contains string value calculated algorithmically from the mediaObject content to allow determination if the object has been corrupted. type: spdx:Checksum object.
 
 
-## schema:QuantitativeValue"
-- object that specifies a numeric value and units of measure
-### schema:value":
-- (required) numeric value. type: number
-### schema:unitText":
-- Unit of measure for size (e.g. 'byte'). type: string
+## schema:QuantitativeValue
+- object that specifies a numeric value and units of measure; used for schema:width and schema:height. File size is not a QuantitativeValue: it is schema:contentSize, a string.
+### @type
+- type: array of string, must contain "schema:QuantitativeValue"
+### schema:value
+- numeric value (pixels, for width and height). type: number
+### schema:unitText
+- Unit of measure (e.g. 'pixel'). type: string
 
 				
 ## spdx:Checksum
