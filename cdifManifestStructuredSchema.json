@@ -5,6 +5,56 @@
   "description": "Profile module for packages: the resources that make up a dataset and where to retrieve each of them. Marks the catalog record as conformant to the CDIF manifest spec (https://w3id.org/cdif/manifest/2.0) and declares schema:hasPart in the two places a package needs it — on the Dataset, for parts that are independently accessible at their own addresses, and on a schema:distribution item, for component files inside an archive (ZIP, etc.) that have no address of their own. Both part shapes carry schema:about, so a part that describes another — a codebook, a data dictionary, a metadata sidecar — can say which one. The base schema:distribution anyOf [DataDownload, WebAPI] contributed by cdifCore is preserved — this BB only adds property constraints, no new anyOf branch. (Merged from the previous cdifProfile/cdifArchive BB, which held only the $defs for ArchivePart; everything now lives here.)",
   "type": "object",
   "properties": {
+    "@context": {
+      "description": "JSON-LD context declaring the namespace prefixes used in the record. Where it is an object, each shared prefix it declares must be bound to the IRI in the normative CDIF context, context/cdif-context-2.0.jsonld. This module does not require the object form; cdifCore, which every dataset composite includes, does.",
+      "properties": {
+        "schema": {
+          "const": "http://schema.org/"
+        },
+        "dcterms": {
+          "const": "http://purl.org/dc/terms/"
+        },
+        "dcat": {
+          "const": "http://www.w3.org/ns/dcat#"
+        },
+        "prov": {
+          "const": "http://www.w3.org/ns/prov#"
+        },
+        "spdx": {
+          "const": "http://spdx.org/rdf/terms#"
+        },
+        "skos": {
+          "const": "http://www.w3.org/2004/02/skos/core#"
+        },
+        "time": {
+          "const": "http://www.w3.org/2006/time#"
+        },
+        "xsd": {
+          "const": "http://www.w3.org/2001/XMLSchema#"
+        },
+        "rdf": {
+          "const": "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+        },
+        "odrl": {
+          "const": "http://www.w3.org/ns/odrl/2/"
+        },
+        "dqv": {
+          "const": "http://www.w3.org/ns/dqv#"
+        },
+        "geosparql": {
+          "const": "http://www.opengis.net/ont/geosparql#"
+        },
+        "cdi": {
+          "const": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/"
+        },
+        "cdif": {
+          "const": "https://w3id.org/cdif/"
+        },
+        "wd": {
+          "const": "https://www.wikidata.org/entity/"
+        }
+      }
+    },
     "schema:subjectOf": {
       "properties": {
         "dcterms:conformsTo": {
@@ -155,33 +205,13 @@
                             ]
                           }
                         },
-                        "schema:size": {
-                          "type": "object",
-                          "description": "File size as a QuantitativeValue.",
-                          "properties": {
-                            "@type": {
-                              "type": "array",
-                              "items": {
-                                "type": "string"
-                              },
-                              "contains": {
-                                "const": "schema:QuantitativeValue"
-                              },
-                              "minItems": 1
-                            },
-                            "schema:value": {
-                              "type": "number",
-                              "description": "Numeric size value."
-                            },
-                            "schema:unitText": {
-                              "type": "string",
-                              "description": "Unit of measure for size (e.g. 'byte')."
-                            }
-                          }
+                        "schema:contentSize": {
+                          "type": "string",
+                          "description": "File size of this component, preferably a byte count (e.g. '245000'); a size with a unit such as '2.5 MB' is accepted. Per schema.org/contentSize, whose domain is schema:MediaObject, which a part here is required to be. The same property as a distribution's file size (dataDownload); schema:size, which this slot used until 2026-11-30, is schema.org's property for product sizes."
                         },
                         "schema:width": {
                           "type": "object",
-                          "description": "Pixel width of a raster file, as a QuantitativeValue. schema:width has schema:MediaObject in its domain, which a part here is required to be, so no more specific type such as schema:ImageObject is needed. A QuantitativeValue rather than a bare number because the same property carries physical dimensions elsewhere, so the unit has to be stated -- and because schema:size beside it already takes this shape.",
+                          "description": "Pixel width of a raster file, as a QuantitativeValue. schema:width has schema:MediaObject in its domain, which a part here is required to be, so no more specific type such as schema:ImageObject is needed. A QuantitativeValue rather than a bare number because the same property carries physical dimensions elsewhere, so the unit has to be stated.",
                           "properties": {
                             "@type": {
                               "type": "array",
@@ -205,7 +235,7 @@
                         },
                         "schema:height": {
                           "type": "object",
-                          "description": "Pixel height of a raster file, as a QuantitativeValue. schema:height has schema:MediaObject in its domain, which a part here is required to be, so no more specific type such as schema:ImageObject is needed. A QuantitativeValue rather than a bare number because the same property carries physical dimensions elsewhere, so the unit has to be stated -- and because schema:size beside it already takes this shape.",
+                          "description": "Pixel height of a raster file, as a QuantitativeValue. schema:height has schema:MediaObject in its domain, which a part here is required to be, so no more specific type such as schema:ImageObject is needed. A QuantitativeValue rather than a bare number because the same property carries physical dimensions elsewhere, so the unit has to be stated.",
                           "properties": {
                             "@type": {
                               "type": "array",

@@ -63,13 +63,7 @@
           "schema:encodingFormat": [
             "text/csv"
           ],
-          "schema:size": {
-            "@type": [
-              "schema:QuantitativeValue"
-            ],
-            "schema:value": 245000,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "245000",
           "spdx:checksum": {
             "@type": [
               "spdx:Checksum"
