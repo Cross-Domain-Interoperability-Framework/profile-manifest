@@ -183,11 +183,7 @@
           "schema:encodingFormat": [
             "application/json"
           ],
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 10248,
-            "schema:unitText": "byte"
-          }
+          "schema:contentSize": "10248"
         },
         {
           "@id": "config/allocation.json",
@@ -199,11 +195,7 @@
           "schema:encodingFormat": [
             "application/json"
           ],
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 281,
-            "schema:unitText": "byte"
-          }
+          "schema:contentSize": "281"
         },
         {
           "@id": "config/riga/topology.json",
@@ -215,11 +207,7 @@
           "schema:encodingFormat": [
             "application/json"
           ],
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 1501,
-            "schema:unitText": "byte"
-          }
+          "schema:contentSize": "1501"
         },
         {
           "@id": "config/riga/topology.pdf",
@@ -231,11 +219,7 @@
           "schema:encodingFormat": [
             "application/pdf"
           ],
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 41187,
-            "schema:unitText": "byte"
-          }
+          "schema:contentSize": "41187"
         },
         {
           "@id": "config/vilnius/hardware.json",
@@ -247,11 +231,7 @@
           "schema:encodingFormat": [
             "application/json"
           ],
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 10013,
-            "schema:unitText": "byte"
-          }
+          "schema:contentSize": "10013"
         },
         {
           "@id": "config/vilnius/topology.json",
@@ -263,11 +243,7 @@
           "schema:encodingFormat": [
             "application/json"
           ],
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 1498,
-            "schema:unitText": "byte"
-          }
+          "schema:contentSize": "1498"
         },
         {
           "@id": "config/vilnius/topology.pdf",
@@ -279,11 +255,7 @@
           "schema:encodingFormat": [
             "application/pdf"
           ],
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 41209,
-            "schema:unitText": "byte"
-          }
+          "schema:contentSize": "41209"
         },
         {
           "@id": "experiment_recording.json",
@@ -295,11 +267,7 @@
           "schema:encodingFormat": [
             "application/json"
           ],
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 14530,
-            "schema:unitText": "byte"
-          }
+          "schema:contentSize": "14530"
         },
         {
           "@id": "config/2025-07-30_10-18-07_525986_variables.json",
@@ -311,11 +279,7 @@
           "schema:encodingFormat": [
             "application/json"
           ],
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 668,
-            "schema:unitText": "byte"
-          }
+          "schema:contentSize": "668"
         },
         {
           "@id": "scripts/vilnius/2025-07-30_10-19-57_456970_bootstrap.file",
@@ -324,11 +288,7 @@
           ],
           "schema:name": "bootstrap",
           "schema:description": "Script executed to set up the environment and install pos tools on node vilnius",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 10561,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "10561",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -340,11 +300,7 @@
           ],
           "schema:name": "bootstrap",
           "schema:description": "Output from bootstrap script executed on vilnius",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 11071,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "11071",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -356,11 +312,7 @@
           ],
           "schema:name": "bootstrap",
           "schema:description": "Output from bootstrap script executed on vilnius",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 1582,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "1582",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -372,11 +324,7 @@
           ],
           "schema:name": "bootstrap",
           "schema:description": "Output from bootstrap script executed on vilnius",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 8,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "8",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -387,11 +335,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "reset",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 4,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "4",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -402,11 +346,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "reset",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 4,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "4",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -417,11 +357,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "reset",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 8,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "8",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -433,11 +369,7 @@
           ],
           "schema:name": "bootstrap",
           "schema:description": "Script executed to set up the environment and install pos tools on node riga",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 10561,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "10561",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -449,11 +381,7 @@
           ],
           "schema:name": "bootstrap",
           "schema:description": "Output from bootstrap script executed on riga",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 11071,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "11071",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -465,11 +393,7 @@
           ],
           "schema:name": "bootstrap",
           "schema:description": "Output from bootstrap script executed on riga",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 1576,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "1576",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -481,11 +405,7 @@
           ],
           "schema:name": "bootstrap",
           "schema:description": "Output from bootstrap script executed on riga",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 8,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "8",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -496,11 +416,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "reset",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 4,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "4",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -511,11 +427,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "reset",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 4,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "4",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -526,11 +438,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "reset",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 8,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "8",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -541,11 +449,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "dut_setup_moongen-loop",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 638,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "638",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -556,11 +460,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "dut_setup_moongen-loop",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 37211,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "37211",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -571,11 +471,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "dut_setup_moongen-loop",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 5668,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "5668",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -586,11 +482,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "dut_setup_moongen-loop",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 8,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "8",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -601,11 +493,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "loadgen_setup_moongen-loop",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 391,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "391",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -616,11 +504,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "loadgen_setup_moongen-loop",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 38357,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "38357",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -631,11 +515,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "loadgen_setup_moongen-loop",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 6099,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "6099",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -646,11 +526,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "loadgen_setup_moongen-loop",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 8,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "8",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -683,11 +559,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "loadgen-l2-load-latency_run0.command",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 122,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "122",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -698,11 +570,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "loadgen-l2-load-latency_run0.stdout",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 6448,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "6448",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -713,11 +581,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "loadgen-l2-load-latency_run0.stderr",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 25,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "25",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -739,11 +603,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "histogram-l2-load-latency_run0.tar.gz.csv",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 29477,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "29477",
           "schema:encodingFormat": [
             "text/csv"
           ]
@@ -758,11 +618,7 @@
           "schema:encodingFormat": [
             "text/csv"
           ],
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 1219,
-            "schema:unitText": "byte"
-          }
+          "schema:contentSize": "1219"
         },
         {
           "@id": "scripts/riga/2025-07-30_10-22-00_072435_loadgen_exp_moongen-loop_run.file",
@@ -770,11 +626,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "loadgen_exp_moongen-loop_run",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 1404,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "1404",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -785,11 +637,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "loadgen_exp_moongen-loop_run0",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 40,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "40",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -800,11 +648,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "loadgen_exp_moongen-loop_run0",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 168,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "168",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -815,11 +659,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "loadgen_exp_moongen-loop_run0",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 0,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "0",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -830,11 +670,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "loadgen_exp_moongen-loop_run0",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 8,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "8",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -845,11 +681,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "dut-l2-load-latency_run0.command",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 56,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "56",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -860,11 +692,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "dut-l2-load-latency_run0.stdout",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 5840,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "5840",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -875,11 +703,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "dut-l2-load-latency_run0.stderr",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 25,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "25",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -894,11 +718,7 @@
           "schema:encodingFormat": [
             "text/csv"
           ],
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 1257,
-            "schema:unitText": "byte"
-          }
+          "schema:contentSize": "1257"
         },
         {
           "@id": "scripts/vilnius/2025-07-30_10-22-00_445854_dut_exp_moongen-loop_run.file",
@@ -906,11 +726,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "dut_exp_moongen-loop_run",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 980,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "980",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -921,11 +737,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "dut_exp_moongen-loop_run0",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 40,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "40",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -936,11 +748,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "dut_exp_moongen-loop_run0",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 98,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "98",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -951,11 +759,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "dut_exp_moongen-loop_run0",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 0,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "0",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -966,11 +770,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "dut_exp_moongen-loop_run0",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 8,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "8",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -981,11 +781,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "loadgen-l2-load-latency_run1.command",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 122,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "122",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -996,11 +792,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "loadgen-l2-load-latency_run1.stdout",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 6510,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "6510",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -1011,11 +803,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "loadgen-l2-load-latency_run1.stderr",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 25,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "25",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -1026,11 +814,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "histogram-l2-load-latency_run1.tar.gz.csv",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 29159,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "29159",
           "schema:encodingFormat": [
             "text/csv"
           ]
@@ -1045,11 +829,7 @@
           "schema:encodingFormat": [
             "text/csv"
           ],
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 1220,
-            "schema:unitText": "byte"
-          }
+          "schema:contentSize": "1220"
         },
         {
           "@id": "scripts/riga/2025-07-30_10-22-00_072435_loadgen_exp_moongen-loop_run1.loop",
@@ -1057,11 +837,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "loadgen_exp_moongen-loop_run1",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 42,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "42",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -1072,11 +848,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "loadgen_exp_moongen-loop_run1",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 168,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "168",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -1087,11 +859,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "loadgen_exp_moongen-loop_run1",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 0,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "0",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -1102,11 +870,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "loadgen_exp_moongen-loop_run1",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 8,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "8",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -1117,11 +881,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "dut-l2-load-latency_run1.command",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 56,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "56",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -1132,11 +892,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "dut-l2-load-latency_run1.stdout",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 5840,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "5840",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -1147,11 +903,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "dut-l2-load-latency_run1.stderr",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 25,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "25",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -1166,11 +918,7 @@
           "schema:encodingFormat": [
             "text/csv"
           ],
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 1254,
-            "schema:unitText": "byte"
-          }
+          "schema:contentSize": "1254"
         },
         {
           "@id": "scripts/vilnius/2025-07-30_10-22-00_445854_dut_exp_moongen-loop_run1.loop",
@@ -1178,11 +926,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "dut_exp_moongen-loop_run1",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 42,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "42",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -1193,11 +937,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "dut_exp_moongen-loop_run1",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 98,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "98",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -1208,11 +948,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "dut_exp_moongen-loop_run1",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 0,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "0",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -1223,11 +959,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "dut_exp_moongen-loop_run1",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 8,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "8",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -1239,11 +971,7 @@
           ],
           "schema:name": "Citation metadata file",
           "schema:description": "Citation File for this RO-Crate. See: https://citation-file-format.github.io/",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 981,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "981",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -1258,11 +986,7 @@
           "schema:encodingFormat": [
             "application/json"
           ],
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 668,
-            "schema:unitText": "byte"
-          }
+          "schema:contentSize": "668"
         },
         {
           "@id": "scripts/riga/2025-07-30_10-24-02_972679_loadgen-l2-load-latency-single.command",
@@ -1270,11 +994,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "loadgen-l2-load-latency-single.command",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 129,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "129",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -1285,11 +1005,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "loadgen-l2-load-latency-single.stdout",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 6517,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "6517",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -1300,11 +1016,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "loadgen-l2-load-latency-single.stderr",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 25,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "25",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -1315,11 +1027,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "loadgen_single_moongen-loop",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 1159,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "1159",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -1330,11 +1038,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "loadgen_single_moongen-loop",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 130,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "130",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -1345,11 +1049,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "loadgen_single_moongen-loop",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 0,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "0",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -1360,11 +1060,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "loadgen_single_moongen-loop",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 8,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "8",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -1375,11 +1071,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "copy_riga",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 4,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "4",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -1390,11 +1082,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "copy_riga",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 4,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "4",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -1405,11 +1093,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "copy_riga",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 8,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "8",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -1420,11 +1104,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "dut-l2-load-latency-single.command",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 56,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "56",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -1436,11 +1116,7 @@
           ],
           "schema:name": "test",
           "schema:description": "This is a test",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 325,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "325",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -1451,11 +1127,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "dut-l2-load-latency-single.stdout",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 5766,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "5766",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -1466,11 +1138,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "dut-l2-load-latency-single.stderr",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 25,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "25",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -1481,11 +1149,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "dut_single_moongen-loop",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 902,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "902",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -1496,11 +1160,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "dut_single_moongen-loop",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 119,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "119",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -1511,11 +1171,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "dut_single_moongen-loop",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 0,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "0",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]
@@ -1526,11 +1182,7 @@
             "schema:MediaObject"
           ],
           "schema:name": "dut_single_moongen-loop",
-          "schema:size": {
-            "@type": "schema:QuantitativeValue",
-            "schema:value": 8,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "8",
           "schema:encodingFormat": [
             "application/octet-stream"
           ]

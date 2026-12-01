@@ -68,7 +68,7 @@ CDIFcomplete and RO-Crate both use schema.org as their primary vocabulary, so ma
 | `schema:name` | `name` | Filename within the archive |
 | `schema:description` | `description` | Direct mapping |
 | `schema:encodingFormat` | `encodingFormat` | CDIF stores as array; RO-Crate expects single MIME string |
-| `schema:size` | `contentSize` | CDIF uses structured `QuantitativeValue`; RO-Crate expects byte count string |
+| `schema:contentSize` | `contentSize` | Direct mapping; both are a string, preferably a byte count |
 | `spdx:checksum` | -- | No direct RO-Crate equivalent; preserved as additional property |
 | `schema:additionalType` | `additionalType` | Domain-specific component types can be preserved |
 
@@ -354,7 +354,7 @@ RO-Crates that package files without workflow provenance — such as experiment 
 - The RO-Crate root Dataset becomes the CDIF `schema:Dataset` root.
 - RO-Crate metadata (authors, dates, license, description) maps to root-level CDIF properties: `schema:creator` (with `@list`), `schema:datePublished`, `schema:license`, etc.
 - The crate contents become `schema:hasPart` items inside a `schema:distribution` of type `schema:DataDownload`, where `schema:contentUrl` points to the downloadable archive (e.g., a Zenodo zip URL).
-- Each component file is typed as `schema:MediaObject` with `schema:name`, `schema:encodingFormat` (MIME type), and optionally `schema:size` (as `schema:QuantitativeValue`). Component files must NOT be typed as `schema:DataDownload` since they are not independently accessible.
+- Each component file is typed as `schema:MediaObject` with `schema:name`, `schema:encodingFormat` (MIME type), and optionally `schema:contentSize` (a string, preferably a byte count). Component files must NOT be typed as `schema:DataDownload` since they are not independently accessible.
 
 The `ROCrateToCDIF.py` converter handles this transformation. See `examples/MoonGen-experiment-results.cdif.json` for a validated example generated from a [pos MoonGen testbed RO-Crate](https://doi.org/10.5281/zenodo.16606355).
 
