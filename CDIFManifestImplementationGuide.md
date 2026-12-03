@@ -20,6 +20,8 @@ A resource conforms to the CDIF Manifest profile when its catalog record declare
 }
 ```
 
+A record conforming to several profiles lists every profile IRI in `dcterms:conformsTo`.
+
 Other properties added in this profile are optional; conformance requires only that the constraints in the JSON Schema and SHACL rules are satisfied.
 
 ## Validation
