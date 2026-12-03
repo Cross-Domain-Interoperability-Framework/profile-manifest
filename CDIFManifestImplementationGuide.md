@@ -3,6 +3,22 @@
 
 The **CDIF Manifest profile** (`cdifManifest`) — a simple profile to describe distributions that contain multiple files bundled in a single data download media object for distribution.
 
+# Table of contents
+
+* [Conformance](#conformance)
+
+  * [Validation](#validation)
+* [Classes](#classes)
+
+  * [schema:Dataset](#schemadataset-sec-schema-dataset)
+  * [MediaObject](#mediaobject)
+  * [schema:QuantitativeValue](#schemaquantitativevalue)
+  * [spdx:Checksum](#spdxchecksum-1)
+* [Value types](#value-types)
+
+  * [Object reference](#object-reference)
+* [Provenance of the artifacts](#provenance-of-the-artifacts)
+
 # Conformance
 
 A resource conforms to the CDIF Manifest profile when its catalog record declares conformance to the profile identifier. The catalog record is carried on `schema:subjectOf` as a `dcat:CatalogRecord`:
@@ -38,14 +54,40 @@ python FrameAndValidate.py examples/<file>.json --validate \
 Validation is **open-world**: properties not described by the profile are allowed.
 
 
-# Dataset Properties added by the CDIF Manifest Profile
+# Classes
+
+[^ Back to TOC](#table-of-contents)
+
+The profile adds properties to the dataset and defines the classes that describe the component files inside an archive distribution.
+
+|class|`@type` token|role|
+|-|-|-|
+|[schema:Dataset](#schemadataset-sec-schema-dataset)|`schema:Dataset`|The described resource. Dataset properties added by the CDIF Manifest Profile.|
+|[MediaObject](#mediaobject)|`schema:MediaObject`|A component file inside an archive (bundle) distribution, with no address of its own. An item of the distribution's `schema:hasPart`.|
+|[schema:QuantitativeValue](#schemaquantitativevalue)|`schema:QuantitativeValue`|A numeric value with a unit; the value of a MediaObject's `schema:width` and `schema:height`.|
+|[spdx:Checksum](#spdxchecksum-1)|`spdx:Checksum`|The checksum of a MediaObject; the value of `spdx:checksum`.|
+
+Values that are structures rather than classes in their own right — object references — are described under [Value types](#value-types).
 
 ## schema:Dataset {#sec-schema-dataset}
 
+[^ Back to TOC](#table-of-contents)
+
+Dataset properties added by the CDIF Manifest Profile.
+
 Profile module for packages: the resources that make up a dataset and where to retrieve each of them. Marks the catalog record as conformant to the CDIF manifest spec (https://w3id.org/cdif/manifest/2.0) and declares `schema:hasPart` in the two places a package needs it — on the `schema:Dataset`, for parts that are independently accessible at their own addresses, and on a `schema:distribution` item, for component files inside an archive (ZIP, etc.) that have no address of their own. The base schema:distribution anyOf [DataDownload, WebAPI] contributed by cdifCore is preserved — this BB only adds property constraints, no new anyOf branch. (Merged from the previous cdifProfile/cdifArchive BB, which held only the $defs for ArchivePart; everything now lives here.)
 
+|property|cardinality|content|
+|-|-|-|
+|`schema:subjectOf`|**Required**|`schema:Dataset` catalog record (`dcat:CatalogRecord`)|
+|`schema:hasPart`|Optional, repeatable|array of `resourcePartItem`|
+|`schema:distribution`|Optional, repeatable|array of distribution items; a bundle distribution carries `schema:hasPart`, an array of `MediaObject`|
+
 ### schema:subjectOf
-- (required) conformance statement in the subjectOf/dcat:catalogRecord must include "dcterms:conformsTo" includes    "https://w3id.org/cdif/manifest/2.0"
+
+* **Cardinality:** Required
+* **Content:** `schema:Dataset` catalog record (`schema:additionalType` `dcat:CatalogRecord`); see [Conformance](#conformance)
+* **Description:** conformance statement in the subjectOf/dcat:catalogRecord must include "dcterms:conformsTo" includes    "https://w3id.org/cdif/manifest/2.0"
 
 ### Which `schema:hasPart` is this?
 
@@ -62,11 +104,11 @@ The first two are the pair most easily confused. **The test is whether a part ca
 
 ### schema:hasPart
 
-The resources that make up the package, where each is **independently retrievable at its own address**. This is the networked case the profile exists for: a package is "not so much a physical assembly as a list of needed resources and the addresses which can be used to retrieve them".
+* **Cardinality:** Optional, Repeatable
+* **Content:** array of `resourcePartItem`
+* **Description:** describes a part of a composite dataset as a separate resource that is individually accessible
 
-- **Cardinality:** Optional
-- **Content:** array of `resourcePartItem`
-- **Description:** describes a part of a composite dataset as a separate resource that is individually accessible
+The resources that make up the package, where each is **independently retrievable at its own address**. This is the networked case the profile exists for: a package is "not so much a physical assembly as a list of needed resources and the addresses which can be used to retrieve them".
 
 Type each part for what it is — `schema:Dataset` for data, `schema:CreativeWork` for a codebook, methods document or quality report, `schema:MediaObject` for a browse image. A part may carry its own `schema:distribution`, and may be typed `schema:DataDownload`; an archive part may not.
 
@@ -75,52 +117,158 @@ Where parts are under separate stewardship, put `schema:provider`, `schema:condi
 Use `schema:about` on a part that describes another — a codebook, a data dictionary, a quality report, a metadata sidecar — so a consumer can tell *which* part it documents, rather than only that both are in the package. This is the same relationship OAI-ORE packages express with `cito:documents`; `schema:subjectOf` is its declared inverse.
 
 ### schema:distribution
-A bundle distribution is marked **positively**, by including `schema:Collection` in its `@type` alongside `schema:DataDownload`. When that marker is present the distribution MUST carry `schema:hasPart` enumerating the member files, each a `schema:MediaObject`. The archive's media type goes in `schema:encodingFormat` and is *not* the trigger — an earlier version keyed off `application/zip`, which meant the rule silently failed to apply to tar, 7z, or any other bundle format. 
-- **Cardinality:** Optional
-- **Description:** specifies how to acquired useful representations of the described resource.
 
-# Class Definitions
+* **Cardinality:** Optional, Repeatable
+* **Content:** array of distribution items (`schema:DataDownload` or `schema:WebAPI`, from cdifCore); a bundle distribution carries `schema:hasPart`, an array of [MediaObject](#mediaobject)
+* **Description:** specifies how to acquired useful representations of the described resource.
+
+A bundle distribution is marked **positively**, by including `schema:Collection` in its `@type` alongside `schema:DataDownload`. When that marker is present the distribution MUST carry `schema:hasPart` enumerating the member files, each a `schema:MediaObject`. The archive's media type goes in `schema:encodingFormat` and is *not* the trigger — an earlier version keyed off `application/zip`, which meant the rule silently failed to apply to tar, 7z, or any other bundle format.
 
 ## MediaObject
 
-### /@type
--  (Required) May include additional types for categorization.  type: array of string, must contain "schema:MediaObject", may not contain "schema:DataDownload" since the media objects in the package are not independently downloadable.
-### schema:name":
-- (Required) path/filename of the component within the archive. Type: string
-### schema:description
-- Description of the file content. Type: string
-### schema:encodingFormat
-- Type(s) of the media object. type: array of string. MIME type is expected, other classifiers  may be included
-### schema:contentSize
-- File size of the component, preferably a byte count (e.g. "245000"); a size with a unit such as "2.5 MB" is accepted. type: string. The same property as a distribution's file size in the Core profile. Earlier drafts used schema:size, a schema:QuantitativeValue; that is no longer part of the profile.
-### schema:width
-- For a raster file, its width in pixels. type: [schema:QuantitativeValue](#schemaquantitativevalue).
-### schema:height
-- For a raster file, its height in pixels. type: [schema:QuantitativeValue](#schemaquantitativevalue).
-### schema:about
-- For metadata sidecar files, references the data file this metadata describes. type: array of object reference to the @id of the data file described by this sidecar.
-### spdx:checksum
-- checksum object contains string value calculated algorithmically from the mediaObject content to allow determination if the object has been corrupted. type: spdx:Checksum object.
+[^ Back to TOC](#table-of-contents)
 
+A component file inside an archive (bundle) distribution: an item of that distribution's `schema:hasPart`. It is not independently accessible, so it has no address of its own.
+
+|property|cardinality|content|
+|-|-|-|
+|`@type`|**Required**, repeatable|array of string containing `schema:MediaObject`|
+|`schema:name`|**Required**|string|
+|`schema:encodingFormat`|**Required**, repeatable|array of string|
+|`schema:description`|Optional|string|
+|`schema:contentSize`|Optional|string|
+|`schema:width`|Optional|`schema:QuantitativeValue`|
+|`schema:height`|Optional|`schema:QuantitativeValue`|
+|`schema:about`|Optional, repeatable|array of object reference|
+|`spdx:checksum`|Optional|`spdx:Checksum`|
+
+### @type
+
+* **Cardinality:** Required, Repeatable
+* **Content:** array of string
+* **Description:** must contain "schema:MediaObject", may not contain "schema:DataDownload" since the media objects in the package are not independently downloadable. May include additional types for categorization.
+
+### schema:name
+
+* **Cardinality:** Required
+* **Content:** string
+* **Description:** path/filename of the component within the archive.
+
+### schema:description
+
+* **Cardinality:** Optional
+* **Content:** string
+* **Description:** Description of the file content.
+
+### schema:encodingFormat
+
+* **Cardinality:** Required, Repeatable
+* **Content:** array of string
+* **Description:** Type(s) of the media object. MIME type is expected, other classifiers  may be included
+
+### schema:contentSize
+
+* **Cardinality:** Optional
+* **Content:** string
+* **Description:** File size of the component, preferably a byte count (e.g. "245000"); a size with a unit such as "2.5 MB" is accepted. The same property as a distribution's file size in the Core profile. Earlier drafts used schema:size, a schema:QuantitativeValue; that is no longer part of the profile.
+
+### schema:width
+
+* **Cardinality:** Optional
+* **Content:** [schema:QuantitativeValue](#schemaquantitativevalue)
+* **Description:** For a raster file, its width in pixels.
+
+### schema:height
+
+* **Cardinality:** Optional
+* **Content:** [schema:QuantitativeValue](#schemaquantitativevalue)
+* **Description:** For a raster file, its height in pixels.
+
+### schema:about
+
+* **Cardinality:** Optional, Repeatable
+* **Content:** array of [object reference](#object-reference)
+* **Description:** For metadata sidecar files, references the data file this metadata describes: each item is an object reference to the @id of the data file described by this sidecar.
+
+### spdx:checksum
+
+* **Cardinality:** Optional
+* **Content:** [spdx:Checksum](#spdxchecksum-1) object
+* **Description:** checksum object contains string value calculated algorithmically from the mediaObject content to allow determination if the object has been corrupted.
 
 ## schema:QuantitativeValue
-- object that specifies a numeric value and units of measure; used for schema:width and schema:height. File size is not a QuantitativeValue: it is schema:contentSize, a string.
-### @type
-- type: array of string, must contain "schema:QuantitativeValue"
-### schema:value
-- numeric value (pixels, for width and height). type: number
-### schema:unitText
-- Unit of measure (e.g. 'pixel'). type: string
 
-				
+[^ Back to TOC](#table-of-contents)
+
+Object that specifies a numeric value and units of measure; used for schema:width and schema:height. File size is not a QuantitativeValue: it is schema:contentSize, a string.
+
+|property|cardinality|content|
+|-|-|-|
+|`@type`|Optional, repeatable|array of string containing `schema:QuantitativeValue`|
+|`schema:value`|Optional|number|
+|`schema:unitText`|Optional|string|
+
+### @type
+
+* **Cardinality:** Optional, Repeatable
+* **Content:** array of string
+* **Description:** must contain "schema:QuantitativeValue"
+
+### schema:value
+
+* **Cardinality:** Optional
+* **Content:** number
+* **Description:** numeric value (pixels, for width and height).
+
+### schema:unitText
+
+* **Cardinality:** Optional
+* **Content:** string
+* **Description:** Unit of measure (e.g. 'pixel').
+
 ## spdx:Checksum
 
+[^ Back to TOC](#table-of-contents)
+
+The checksum of a component file, used for integrity verification: the value of a MediaObject's `spdx:checksum`.
+
+|property|cardinality|content|
+|-|-|-|
+|`@type`|**Required**, repeatable|array of string containing `spdx:Checksum`|
+|`spdx:algorithm`|**Required**|string|
+|`spdx:checksumValue`|**Required**|string|
+
 ### @type
-- (Required) type: array of string, must contain "spdx:Checksum"
+
+* **Cardinality:** Required, Repeatable
+* **Content:** array of string
+* **Description:** must contain "spdx:Checksum"
+
 ### spdx:algorithm
-- (Required) Name or identifier for the algorithm used to calculate the checksum. type: string
+
+* **Cardinality:** Required
+* **Content:** string
+* **Description:** Name or identifier for the algorithm used to calculate the checksum.
+
 ### spdx:checksumValue
-- (required) the checksum string. type: string
+
+* **Cardinality:** Required
+* **Content:** string
+* **Description:** the checksum string.
+
+# Value types
+
+[^ Back to TOC](#table-of-contents)
+
+## Object reference
+
+[^ Back to TOC](#table-of-contents)
+
+A reference to a node defined elsewhere, by its `@id`. Object references are **sealed**: `@id` is required and no other property is permitted.
+
+```json
+{"@id": "#abc123"}
+```
 
 # Provenance of the artifacts
 
