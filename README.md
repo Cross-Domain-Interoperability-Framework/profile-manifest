@@ -11,6 +11,10 @@ This repository holds the published artifacts for the **CDIF Manifest profile mo
 - **[manifestRules.shacl](manifestRules.shacl)** — Self-contained SHACL shapes, merged from every composing building block plus the profile-level shapes.
 - **[cdifManifest-frame.jsonld](cdifManifest-frame.jsonld)** — JSON-LD frame used by `FrameAndValidate.py`.
 
+## Validating a whole record
+
+This module is a **slice**: its schema and `manifestRules.shacl` check the packaging terms, not the rest of the record. The CDIF core requirements (identifier, licence, catalog record and so on) are not in these files, so a record can pass here and still not be a conforming CDIF record. No published composite profile includes this module yet (the source register's `cdifComplete` composite does, but it is not released). Until one is, validate a whole record twice: against [profile-core](https://github.com/Cross-Domain-Interoperability-Framework/profile-core) (`cdifCoreStructuredSchema.json`, `coreRules.shacl`) and against the files here.
+
 ## Examples
 
 `examples/` holds JSON-LD examples illustrating archive-distribution manifests, RO-Crate-aligned packagings, and per-distribution checksums. Validate one with:
