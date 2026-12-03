@@ -365,7 +365,7 @@
     "cdif:simpleUnitOfMeasure": {
       "@embed": "@always"
     },
-    "cdif:uses": {
+    "cdif:uses_Concept": {
       "@embed": "@always"
     },
     "cdif:isDescribedBy_StatisticsCollection": {
