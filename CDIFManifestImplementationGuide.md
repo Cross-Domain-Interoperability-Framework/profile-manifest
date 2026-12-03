@@ -84,7 +84,7 @@ A bundle distribution is marked **positively**, by including `schema:Collection`
 ### /@type
 -  (Required) May include additional types for categorization.  type: array of string, must contain "schema:MediaObject", may not contain "schema:DataDownload" since the media objects in the package are not independently downloadable.
 ### schema:name":
-- (Required) locator for the mediaObject within the package. If Some package components are remote (external to the package) this must be a resolvable locator (e.g. http URI). Type: string
+- (Required) path/filename of the component within the archive. Type: string
 ### schema:description
 - Description of the file content. Type: string
 ### schema:encodingFormat
@@ -113,6 +113,8 @@ A bundle distribution is marked **positively**, by including `schema:Collection`
 				
 ## spdx:Checksum
 
+### @type
+- (Required) type: array of string, must contain "spdx:Checksum"
 ### spdx:algorithm
 - (Required) Name or identifier for the algorithm used to calculate the checksum. type: string
 ### spdx:checksumValue
