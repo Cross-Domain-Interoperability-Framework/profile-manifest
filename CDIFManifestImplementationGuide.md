@@ -10,7 +10,7 @@ The **CDIF Manifest profile** (`cdifManifest`) — a simple profile to describe 
   * [Validation](#validation)
 * [Classes](#classes)
 
-  * [schema:Dataset](#schemadataset-sec-schema-dataset)
+  * [schema:Dataset](#sec-schema-dataset)
   * [MediaObject](#mediaobject)
   * [schema:QuantitativeValue](#schemaquantitativevalue)
   * [spdx:Checksum](#spdxchecksum-1)
@@ -62,7 +62,7 @@ The profile adds properties to the dataset and defines the classes that describe
 
 |class|`@type` token|role|
 |-|-|-|
-|[schema:Dataset](#schemadataset-sec-schema-dataset)|`schema:Dataset`|The described resource. Dataset properties added by the CDIF Manifest Profile.|
+|[schema:Dataset](#sec-schema-dataset)|`schema:Dataset`|The described resource. Dataset properties added by the CDIF Manifest Profile.|
 |[MediaObject](#mediaobject)|`schema:MediaObject`|A component file inside an archive (bundle) distribution, with no address of its own. An item of the distribution's `schema:hasPart`.|
 |[schema:QuantitativeValue](#schemaquantitativevalue)|`schema:QuantitativeValue`|A numeric value with a unit; the value of a MediaObject's `schema:width` and `schema:height`.|
 |[spdx:Checksum](#spdxchecksum-1)|`spdx:Checksum`|The checksum of a MediaObject; the value of `spdx:checksum`.|
