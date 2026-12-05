@@ -136,6 +136,7 @@ A component file inside an archive (bundle) distribution: an item of that distri
 |`schema:name`|**Required**|string|
 |`schema:encodingFormat`|**Required**, repeatable|array of string|
 |`schema:description`|Optional|string|
+|`schema:additionalType`|Optional, repeatable|array of string or `schema:DefinedTerm`|
 |`schema:contentSize`|Optional|string|
 |`schema:width`|Optional|`schema:QuantitativeValue`|
 |`schema:height`|Optional|`schema:QuantitativeValue`|
@@ -146,7 +147,7 @@ A component file inside an archive (bundle) distribution: an item of that distri
 
 * **Cardinality:** Required, Repeatable
 * **Content:** array of string
-* **Description:** must contain "schema:MediaObject", may not contain "schema:DataDownload" since the media objects in the package are not independently downloadable. May include additional types for categorization.
+* **Description:** must contain "schema:MediaObject", may not contain "schema:DataDownload" since the media objects in the package are not independently downloadable. May include additional types; `cdi:TabularTextDataSet` and `cdi:StructuredDataSet` bring more requirements, described in [Tabular and data-cube parts](#tabular-and-data-cube-parts). For a domain classification of the file, use [schema:additionalType](#schemaadditionaltype), not `@type`.
 
 ### schema:name
 
@@ -159,6 +160,12 @@ A component file inside an archive (bundle) distribution: an item of that distri
 * **Cardinality:** Optional
 * **Content:** string
 * **Description:** Description of the file content.
+
+### schema:additionalType
+
+* **Cardinality:** Optional, Repeatable
+* **Content:** array of string or `schema:DefinedTerm`
+* **Description:** what kind of file this is, beyond its MIME type: for example a calibration file, a browse image or a data dictionary. Each item may be a plain string; a `schema:DefinedTerm` with `schema:inDefinedTermSet` is preferred when the value comes from a controlled vocabulary. Use this rather than `@type`, which says only that the part is a `schema:MediaObject`.
 
 ### schema:encodingFormat
 
@@ -195,6 +202,46 @@ A component file inside an archive (bundle) distribution: an item of that distri
 * **Cardinality:** Optional
 * **Content:** [spdx:Checksum](#spdxchecksum-1) object
 * **Description:** checksum object contains string value calculated algorithmically from the mediaObject content to allow determination if the object has been corrupted.
+
+### Tabular and data-cube parts
+
+A component file that is itself a data file can say so by adding a data-description type to its `@type`, beside `schema:MediaObject`. The part is then also checked against that type's building block, as a distribution with the same type would be:
+
+|if `@type` also contains|the part must also satisfy|which requires, in short|
+|-|-|-|
+|`cdi:TabularTextDataSet`|the Tabular Data block (`cdifTabularData`)|at least one `cdif:hasPhysicalMapping`, and exactly one of `cdi:isDelimited` / `cdi:isFixedWidth` stated as `true`|
+|`cdi:StructuredDataSet`|the Data Cube block (`cdifDataCube`)|at least one `cdif:hasPhysicalMapping`|
+
+The layout properties (`cdi:delimiter`, `cdi:hasHeader`, `cdi:headerRowCount`, ...) and the mapping classes are described in the Data Description guide: [cdi:TabularTextDataSet](https://github.com/Cross-Domain-Interoperability-Framework/profile-datadescription/blob/main/CDIFDataDescriptionImplementationGuide.md#cditabulartextdataset), [cdi:StructuredDataSet](https://github.com/Cross-Domain-Interoperability-Framework/profile-datadescription/blob/main/CDIFDataDescriptionImplementationGuide.md#cdistructureddataset) and [cdif:hasPhysicalMapping](https://github.com/Cross-Domain-Interoperability-Framework/profile-datadescription/blob/main/CDIFDataDescriptionImplementationGuide.md#cdifhasphysicalmapping). Row and column counts go in `schema:additionalProperty`, with `schema:propertyID` `http://rdf-vocabulary.ddialliance.org/discovery#caseQuantity` and `#variableQuantity`.
+
+A part without either type is checked as a plain `schema:MediaObject` only. A tabular part, shortened from the cdifComplete example:
+
+```json
+{
+  "@type": ["schema:MediaObject", "cdi:TabularTextDataSet"],
+  "@id": "#part-measurements-csv",
+  "schema:name": "geochem-measurements.csv",
+  "schema:encodingFormat": ["text/csv"],
+  "cdi:isDelimited": true,
+  "cdi:delimiter": ",",
+  "cdi:hasHeader": true,
+  "schema:additionalProperty": [
+    {
+      "@type": ["schema:PropertyValue"],
+      "schema:propertyID": [{"@id": "http://rdf-vocabulary.ddialliance.org/discovery#caseQuantity"}],
+      "schema:name": "countRows",
+      "schema:value": 144
+    }
+  ],
+  "cdif:hasPhysicalMapping": [
+    {
+      "cdif:index": 0,
+      "cdif:physicalDataType": "string",
+      "cdif:formats_InstanceVariable": {"@id": "ex:var-sampleID"}
+    }
+  ]
+}
+```
 
 ## schema:QuantitativeValue
 
