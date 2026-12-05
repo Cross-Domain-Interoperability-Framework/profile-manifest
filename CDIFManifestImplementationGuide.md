@@ -17,11 +17,11 @@ The **CDIF Manifest profile** (`cdifManifest`) — a simple profile to describe 
 * [Value types](#value-types)
 
   * [Object reference](#object-reference)
-* [Provenance of the artifacts](#provenance-of-the-artifacts)
+* [Provenance of the artefacts](#provenance-of-the-artefacts)
 
 # Conformance
 
-A resource conforms to the CDIF Manifest profile when its catalog record declares conformance to the profile identifier. The catalog record is carried on `schema:subjectOf` as a `dcat:CatalogRecord`:
+A resource conforms to the CDIF Manifest profile when its catalogue record declares conformance to the profile identifier. The catalogue record is carried on `schema:subjectOf` as a `dcat:CatalogRecord`:
 
 ```json
 "schema:subjectOf": {
@@ -75,18 +75,18 @@ Values that are structures rather than classes in their own right — object ref
 
 Dataset properties added by the CDIF Manifest Profile.
 
-Profile module for packages: the resources that make up a dataset and where to retrieve each of them. Marks the catalog record as conformant to the CDIF manifest spec (https://w3id.org/cdif/manifest/2.0) and declares `schema:hasPart` in the two places a package needs it — on the `schema:Dataset`, for parts that are independently accessible at their own addresses, and on a `schema:distribution` item, for component files inside an archive (ZIP, etc.) that have no address of their own. The base schema:distribution anyOf [DataDownload, WebAPI] contributed by cdifCore is preserved — this BB only adds property constraints, no new anyOf branch. (Merged from the previous cdifProfile/cdifArchive BB, which held only the $defs for ArchivePart; everything now lives here.)
+Profile module for packages: the resources that make up a dataset and where to retrieve each of them. Marks the catalogue record as conformant to the CDIF manifest spec (https://w3id.org/cdif/manifest/2.0) and declares `schema:hasPart` in the two places a package needs it — on the `schema:Dataset`, for parts that are independently accessible at their own addresses, and on a `schema:distribution` item, for component files inside an archive (ZIP, etc.) that have no address of their own. The base schema:distribution anyOf [DataDownload, WebAPI] contributed by cdifCore is preserved — this BB only adds property constraints, no new anyOf branch. (Merged from the previous cdifProfile/cdifArchive BB, which held only the $defs for ArchivePart; everything now lives here.)
 
 |property|cardinality|content|
 |-|-|-|
-|`schema:subjectOf`|**Required**|`schema:Dataset` catalog record (`dcat:CatalogRecord`)|
+|`schema:subjectOf`|**Required**|`schema:Dataset` catalogue record (`dcat:CatalogRecord`)|
 |`schema:hasPart`|Optional, repeatable|array of `resourcePartItem`|
 |`schema:distribution`|Optional, repeatable|array of distribution items; a bundle distribution carries `schema:hasPart`, an array of `MediaObject`|
 
 ### schema:subjectOf
 
 * **Cardinality:** Required
-* **Content:** `schema:Dataset` catalog record (`schema:additionalType` `dcat:CatalogRecord`); see [Conformance](#conformance)
+* **Content:** `schema:Dataset` catalogue record (`schema:additionalType` `dcat:CatalogRecord`); see [Conformance](#conformance)
 * **Description:** conformance statement in the subjectOf/dcat:catalogRecord must include "dcterms:conformsTo" includes    "https://w3id.org/cdif/manifest/2.0"
 
 ### Which `schema:hasPart` is this?
@@ -317,7 +317,7 @@ A reference to a node defined elsewhere, by its `@id`. Object references are **s
 {"@id": "#abc123"}
 ```
 
-# Provenance of the artifacts
+# Provenance of the artefacts
 
 The schema and SHACL files are generated from the canonical source register, [metadataBuildingBlocks](https://github.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks):
 
