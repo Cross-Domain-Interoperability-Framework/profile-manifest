@@ -399,7 +399,7 @@ python ROCrateToCDIF.py metadata-rocrate.json -o metadata-roundtrip.json -v --va
 | Analysis provenance | prov:wasGeneratedBy, prov:used | Preserved as additional PROV-O properties |
 | Instrument/lab details | Contextual entities with prov:/nxs: properties | Preserved as additional linked data entities |
 | CDIF variable descriptions | variableMeasured entities with cdi: properties | Preserved with DDI-CDI typing |
-| CDIF physical mappings | cdi:hasPhysicalMapping on File entities | Preserved; not core RO-Crate but valid extension |
+| CDIF physical mappings | cdif:hasPhysicalMapping on File entities | Preserved; not core RO-Crate but valid extension |
 | CSV-W tabular properties | csvw:delimiter, csvw:header, etc. on File entities | Preserved; CSV-W is recognized in RO-Crate context |
 
 Because both conversions use standard JSON-LD operations (expand/flatten/compact/frame), the underlying RDF graph is preserved losslessly. The only structural additions/removals are the RO-Crate metadata descriptor entity, the `"./"` root `@id` convention, and the CDIF `subjectOf` catalog record wrapper.

@@ -38,7 +38,7 @@ python ../validation/ConformanceValidate.py docs/demoExamples --source local
 |---|---|---|
 | [01-heterogeneous-parts.json](01-heterogeneous-parts.json) | §1 — parts of different kinds | `schema:hasPart`, each part **typed for what it is** (`Dataset` / `CreativeWork` / `MediaObject`) and carrying its own `schema:distribution` |
 | [02-federated-distributed.json](02-federated-distributed.json) | §1, federated | same, but each part carries its **own** `schema:provider`, `schema:conditionsOfAccess`, `schema:dateModified` — those are what differ under separate stewardship |
-| [03-homogeneous-collection-static.json](03-homogeneous-collection-static.json) | §2, closed | **no** `hasPart`. One distribution, one `cdi:isStructuredBy` for all files, a `schema:potentialAction` URL template to address them |
+| [03-homogeneous-collection-static.json](03-homogeneous-collection-static.json) | §2, closed | **no** `hasPart`. One distribution, one `cdif:isStructuredBy` for all files, a `schema:potentialAction` URL template to address them |
 | [04-growing-collection-series.json](04-growing-collection-series.json) | §2, open-ended | as 03, plus open-ended `schema:temporalCoverage` (`2019-01-01/..`) and accrual — **see the gap below** |
 | [05-archive-bundle.json](05-archive-bundle.json) | §3 — one archive | one `DataDownload` with `schema:hasPart`; parts are `schema:MediaObject` and **must not** be `DataDownload`, because there is no URL to fetch them from. `schema:about` links a sidecar to its data file |
 | [06-multiple-representations.json](06-multiple-representations.json) | §4 — same content | several `schema:distribution` entries, **no** `hasPart`. Variables stated once on the dataset, because every distribution has the same ones |

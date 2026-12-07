@@ -1,0 +1,77 @@
+{
+  "@context": {
+    "schema": "http://schema.org/",
+    "dcterms": "http://purl.org/dc/terms/",
+    "ex": "https://example.org/"
+  },
+  "@type": ["schema:Dataset", "schema:Collection"],
+  "@id": "ex:collection/river-survey",
+  "schema:name": "River survey collection",
+  "schema:subjectOf": {
+    "dcterms:conformsTo": [
+      { "@id": "https://w3id.org/cdif/manifest/2.0" }
+    ]
+  },
+  "schema:hasPart": [
+    {
+      "@id": "ex:dataset/water-chemistry",
+      "@type": ["schema:Dataset"],
+      "schema:name": "Water chemistry measurements",
+      "schema:identifier": "https://example.org/id/water-chemistry",
+      "schema:license": ["https://creativecommons.org/licenses/by/4.0/"],
+      "schema:url": "https://example.org/datasets/water-chemistry"
+    },
+    {
+      "@id": "ex:dataset/discharge",
+      "@type": ["schema:Dataset"],
+      "schema:name": "River discharge time series",
+      "schema:identifier": "https://example.org/id/discharge",
+      "schema:conditionsOfAccess": ["Registration is required."],
+      "schema:distribution": [
+        {
+          "@type": ["schema:WebAPI"],
+          "schema:serviceType": "OGC API - Features",
+          "schema:termsOfService": "Registration is required.",
+          "schema:potentialAction": [
+            {
+              "@type": ["schema:Action"],
+              "schema:name": "Get discharge records",
+              "schema:target": {
+                "@type": ["schema:EntryPoint"],
+                "schema:urlTemplate": "https://example.org/api/discharge/items"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "ex:doc/codebook",
+      "@type": ["schema:CreativeWork"],
+      "schema:name": "Codebook",
+      "schema:url": "https://example.org/docs/codebook.pdf",
+      "schema:about": [{ "@id": "ex:dataset/water-chemistry" }]
+    },
+    {
+      "@id": "ex:file/site-map",
+      "@type": ["schema:DataDownload"],
+      "schema:name": "Site map",
+      "schema:contentUrl": "https://example.org/files/site-map.png"
+    },
+    {
+      "@id": "ex:collection/field-photos",
+      "@type": ["schema:Collection"],
+      "schema:name": "Field photographs",
+      "schema:url": "https://example.org/photos",
+      "schema:hasPart": [
+        {
+          "@id": "ex:image/station-1",
+          "@type": ["schema:ImageObject"],
+          "schema:name": "Station 1",
+          "schema:url": "https://example.org/photos/station-1.jpg"
+        }
+      ]
+    },
+    { "@id": "https://example.org/datasets/rainfall" }
+  ]
+}

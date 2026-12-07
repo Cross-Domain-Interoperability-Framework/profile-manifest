@@ -64,19 +64,19 @@
       ],
       "schema:contentUrl": "https://example.org/ct/slices/",
       "schema:description": "1024 files named slice_0000.tif … slice_1023.tif. One structure describes them all.",
-      "cdi:isStructuredBy": {
+      "cdif:isStructuredBy": {
         "@id": "ex:structure/ct-slice",
         "@type": [
           "cdi:DimensionalDataStructure"
         ],
         "schema:description": "2048 x 2048 uint16 attenuation grid, identical in every file.",
-        "cdi:has_DataStructureComponent": [
+        "cdif:hasDataStructureComponent": [
           {
             "@id": "ex:structure/ct-slice/comp/row",
             "@type": [
               "cdi:DimensionComponent"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@id": "ex:structure/ct-slice/rv/row",
               "@type": [
                 "cdi:RepresentedVariable"
@@ -92,7 +92,7 @@
             "@type": [
               "cdi:DimensionComponent"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@id": "ex:structure/ct-slice/rv/column",
               "@type": [
                 "cdi:RepresentedVariable"
@@ -108,7 +108,7 @@
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@id": "ex:structure/ct-slice/rv/attenuation",
               "@type": [
                 "cdi:RepresentedVariable"

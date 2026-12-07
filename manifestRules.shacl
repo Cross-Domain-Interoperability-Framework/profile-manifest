@@ -97,6 +97,46 @@ cdifd:CDIFCollectionDownloadHasPartShape a sh:NodeShape ;
             }
         """ ] .
 
+cdifd:CDIFCollectionPartShape a sh:NodeShape ;
+    sh:message "A part must be reachable: schema:url, or schema:distribution (a download or web API), or schema:contentUrl on a part typed schema:DataDownload." ;
+    sh:or ( [ sh:property [ sh:minCount 1 ;
+                        sh:path schema:url ] ] [ sh:property [ sh:minCount 1 ;
+                        sh:path schema:distribution ] ] [ sh:class schema:DataDownload ;
+                sh:property [ sh:minCount 1 ;
+                        sh:path schema:contentUrl ] ] ) ;
+    sh:property [ sh:message "A part described inline must have an @type, a schema.org CreativeWork or one of its subclasses." ;
+            sh:minCount 1 ;
+            sh:path rdf:type ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:select """
+        PREFIX schema: <http://schema.org/>
+        SELECT DISTINCT ?this
+        WHERE {
+          ?coll schema:hasPart ?this .
+          { ?coll a schema:Dataset } UNION { ?coll a schema:Collection }
+          FILTER NOT EXISTS { ?coll a schema:DataDownload }
+          ?this ?p ?o .
+          FILTER NOT EXISTS { ?this a schema:Dataset }
+        }
+      """ ] .
+
+cdifd:CDIFCollectionTypeShape a sh:NodeShape ;
+    sh:class schema:Collection ;
+    sh:message "A dataset or part with schema:hasPart must also be typed schema:Collection." ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:select """
+        PREFIX schema: <http://schema.org/>
+        SELECT DISTINCT ?this
+        WHERE {
+          ?this schema:hasPart ?child .
+          { ?this a schema:Dataset }
+          UNION
+          { ?coll schema:hasPart ?this .
+            { ?coll a schema:Dataset } UNION { ?coll a schema:Collection }
+            FILTER NOT EXISTS { ?coll a schema:DataDownload } }
+        }
+      """ ] .
+
 cdifd:CDIFContactPointShape a sh:NodeShape ;
     sh:message "a contact point should give an e-mail address or a contact web page (schema:url); an e-mail address is strongly recommended" ;
     sh:or ( [ sh:property [ sh:minCount 1 ;
@@ -498,9 +538,9 @@ cdifd:maintainerOrProviderContactPointShape a sh:NodeShape ;
 
 cdifd:physicalMappingShape a sh:NodeShape ;
     sh:message "Physical mapping nodes should link to their corresponding variable definition." ;
-    sh:property [ sh:message "A physical mapping should reference the variable it formats (cdif:formats_InstanceVariable)." ;
+    sh:property [ sh:message "A physical mapping should reference the variable it formats (cdif:formatsInstanceVariable)." ;
             sh:minCount 1 ;
-            sh:path <https://w3id.org/cdif/formats_InstanceVariable> ;
+            sh:path <https://w3id.org/cdif/formatsInstanceVariable> ;
             sh:severity sh:Warning ] ;
     sh:target [ a sh:SPARQLTarget ;
             sh:select """
@@ -519,11 +559,11 @@ cdifd:prefLabelUniqueLangShape a sh:NodeShape ;
     sh:targetClass skos:Concept .
 
 cdifd:tabularDataShape a sh:NodeShape ;
-    sh:message "A TabularTextDataSet must set exactly one of cdi:isDelimited and cdi:isFixedWidth to true." ;
+    sh:message "A TabularTextDataSet must set exactly one of cdif:isDelimited and cdif:isFixedWidth to true." ;
     sh:targetClass cdi:TabularTextDataSet ;
     sh:xone ( [ sh:property [ sh:hasValue true ;
-                        sh:path cdi:isDelimited ] ] [ sh:property [ sh:hasValue true ;
-                        sh:path cdi:isFixedWidth ] ] ) .
+                        sh:path <https://w3id.org/cdif/isDelimited> ] ] [ sh:property [ sh:hasValue true ;
+                        sh:path <https://w3id.org/cdif/isFixedWidth> ] ] ) .
 
 cdifd:tabularTextDataSetMappingsShape a sh:NodeShape ;
     sh:property [ sh:message "A TabularTextDataSet must have physical mappings (cdif:hasPhysicalMapping) linking variables to columns; required by the JSON Schema of both cdifTabularData and cdifTabularTextDataSet." ;

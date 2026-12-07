@@ -209,10 +209,10 @@ A component file that is itself a data file can say so by adding a data-descript
 
 |if `@type` also contains|the part must also satisfy|which requires, in short|
 |-|-|-|
-|`cdi:TabularTextDataSet`|the Tabular Data block (`cdifTabularData`)|at least one `cdif:hasPhysicalMapping`, and exactly one of `cdi:isDelimited` / `cdi:isFixedWidth` stated as `true`|
+|`cdi:TabularTextDataSet`|the Tabular Data block (`cdifTabularData`)|at least one `cdif:hasPhysicalMapping`, and exactly one of `cdif:isDelimited` / `cdif:isFixedWidth` stated as `true`|
 |`cdi:StructuredDataSet`|the Data Cube block (`cdifDataCube`)|at least one `cdif:hasPhysicalMapping`|
 
-The layout properties (`cdi:delimiter`, `cdi:hasHeader`, `cdi:headerRowCount`, ...) and the mapping classes are described in the Data Description guide: [cdi:TabularTextDataSet](https://github.com/Cross-Domain-Interoperability-Framework/profile-datadescription/blob/main/CDIFDataDescriptionImplementationGuide.md#cditabulartextdataset), [cdi:StructuredDataSet](https://github.com/Cross-Domain-Interoperability-Framework/profile-datadescription/blob/main/CDIFDataDescriptionImplementationGuide.md#cdistructureddataset) and [cdif:hasPhysicalMapping](https://github.com/Cross-Domain-Interoperability-Framework/profile-datadescription/blob/main/CDIFDataDescriptionImplementationGuide.md#cdifhasphysicalmapping). Row and column counts go in `schema:additionalProperty`, with `schema:propertyID` `http://rdf-vocabulary.ddialliance.org/discovery#caseQuantity` and `#variableQuantity`.
+The layout properties (`cdif:delimiter`, `cdif:hasHeader`, `cdif:headerRowCount`, ...) and the mapping classes are described in the Data Description guide: [cdi:TabularTextDataSet](https://github.com/Cross-Domain-Interoperability-Framework/profile-datadescription/blob/main/CDIFDataDescriptionImplementationGuide.md#cditabulartextdataset), [cdi:StructuredDataSet](https://github.com/Cross-Domain-Interoperability-Framework/profile-datadescription/blob/main/CDIFDataDescriptionImplementationGuide.md#cdistructureddataset) and [cdif:hasPhysicalMapping](https://github.com/Cross-Domain-Interoperability-Framework/profile-datadescription/blob/main/CDIFDataDescriptionImplementationGuide.md#cdifhasphysicalmapping). Row and column counts go in `schema:additionalProperty`, with `schema:propertyID` `http://rdf-vocabulary.ddialliance.org/discovery#caseQuantity` and `#variableQuantity`.
 
 A part without either type is checked as a plain `schema:MediaObject` only. A tabular part, shortened from the cdifComplete example:
 
@@ -222,9 +222,9 @@ A part without either type is checked as a plain `schema:MediaObject` only. A ta
   "@id": "#part-measurements-csv",
   "schema:name": "geochem-measurements.csv",
   "schema:encodingFormat": ["text/csv"],
-  "cdi:isDelimited": true,
-  "cdi:delimiter": ",",
-  "cdi:hasHeader": true,
+  "cdif:isDelimited": true,
+  "cdif:delimiter": ",",
+  "cdif:hasHeader": true,
   "schema:additionalProperty": [
     {
       "@type": ["schema:PropertyValue"],
@@ -237,7 +237,7 @@ A part without either type is checked as a plain `schema:MediaObject` only. A ta
     {
       "cdif:index": 0,
       "cdif:physicalDataType": "string",
-      "cdif:formats_InstanceVariable": {"@id": "ex:var-sampleID"}
+      "cdif:formatsInstanceVariable": {"@id": "ex:var-sampleID"}
     }
   ]
 }
