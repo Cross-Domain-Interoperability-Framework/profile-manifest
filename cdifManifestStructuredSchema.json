@@ -618,7 +618,7 @@
                 },
                 {
                   "title": "Direct data access to a resource via web service",
-                  "description": "use schema.org Action to document url or url template and parameters to request data through a web accessible location. At this point, schema is set up for one action-- an HTTP Get that requests data. The url template parameters (in curly brackets '{}') specify query paramters to filter the source data, request particular output formats or other aspects of data.",
+                  "description": "use schema.org Action to document url or url template and parameters to request data through a web accessible location. At this point, schema is set up for one action- an HTTP Get that requests data. The url template parameters (in curly brackets '{}') specify query paramters to filter the source data, request particular output formats or other aspects of data.",
                   "type": "object",
                   "properties": {
                     "@type": {
