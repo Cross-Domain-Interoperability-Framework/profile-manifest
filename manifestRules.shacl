@@ -147,7 +147,7 @@ cdifd:CDIFContactPointShape a sh:NodeShape ;
             sh:message "a contact point e-mail address should be well formed" ;
             sh:path schema:email ;
             sh:pattern "^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,}$" ;
-            sh:severity sh:Info ],
+            sh:severity sh:Warning ],
         [ sh:datatype xsd:string ;
             sh:message "a contact point web page should be an http(s) URL" ;
             sh:path schema:url ;
@@ -337,7 +337,7 @@ cdifd:CDIFManifestConformsToShape a sh:NodeShape ;
             sh:hasValue <https://w3id.org/cdif/manifest/2.0> ;
             sh:message "Metadata record must declare conformance to the CDIF manifest profile (https://w3id.org/cdif/manifest/2.0)" ;
             sh:path dcterms:conformsTo ;
-            sh:severity sh:Warning ] ;
+            sh:severity sh:Violation ] ;
     sh:target [ a sh:SPARQLTarget ;
             sh:select """
             PREFIX schema: <http://schema.org/>
@@ -369,8 +369,8 @@ cdifd:CDIFManifestShape a sh:NodeShape ;
           """ ] .
 
 cdifd:CDIFOrganizationShape a sh:NodeShape ;
-    sh:message "Organization must have an @id IRI, a non-empty schema:name, or an identifier that is a string. A name that is present but empty does not satisfy this." ;
-    sh:or ( [ sh:nodeKind sh:IRI ] [ sh:property cdifd:organizationNameProperty ] [ sh:property [ sh:message "an organization should have an identifier that is a URI; a ROR IRI (https://ror.org/...) is preferred" ;
+    sh:message "Organization must have a non-empty schema:name or a schema:identifier; an @id alone is not enough. A name that is present but empty does not satisfy this." ;
+    sh:or ( [ sh:property cdifd:organizationNameProperty ] [ sh:property [ sh:message "an organization should have an identifier that is a URI; a ROR IRI (https://ror.org/...) is preferred" ;
                         sh:minCount 1 ;
                         sh:nodeKind sh:IRIOrLiteral ;
                         sh:path schema:identifier ] ] ) ;
@@ -552,6 +552,13 @@ cdifd:physicalMappingShape a sh:NodeShape ;
             }
         """ ] .
 
+cdifd:pixelSizeValueShape a sh:NodeShape ;
+    sh:property [ sh:message "schema:width and schema:height must give their number in schema:value." ;
+            sh:minCount 1 ;
+            sh:path schema:value ] ;
+    sh:targetObjectsOf schema:height,
+        schema:width .
+
 cdifd:prefLabelUniqueLangShape a sh:NodeShape ;
     sh:property [ sh:message "A Concept should have at most one skos:prefLabel per language tag (SKOS integrity condition S14)." ;
             sh:path skos:prefLabel ;
@@ -614,9 +621,10 @@ cdifd:checksumAlgorithmProperty a sh:PropertyShape ;
 
 cdifd:checksumValueProperty a sh:PropertyShape ;
     sh:datatype xsd:string ;
-    sh:message "an spdx:Checksum must give its spdx:checksumValue as a string." ;
+    sh:message "an spdx:Checksum must give its spdx:checksumValue as hexadecimal digits." ;
     sh:minCount 1 ;
-    sh:path spdx:checksumValue .
+    sh:path spdx:checksumValue ;
+    sh:pattern "^[0-9a-fA-F]+$" .
 
 cdifd:conceptPrefLabelProperty a sh:PropertyShape ;
     sh:message "Every skos:Concept must have at least one skos:prefLabel." ;
