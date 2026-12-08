@@ -105,12 +105,19 @@ The first two are the pair most easily confused. **The test is whether a part ca
 ### schema:hasPart
 
 * **Cardinality:** Optional, Repeatable
-* **Content:** array of `resourcePartItem`
+* **Content:** array of `resourcePartItem` or `@id` references
 * **Description:** describes a part of a composite dataset as a separate resource that is individually accessible
 
 The resources that make up the package, where each is **independently retrievable at its own address**. This is the networked case the profile exists for: a package is "not so much a physical assembly as a list of needed resources and the addresses which can be used to retrieve them".
 
 Type each part for what it is — `schema:Dataset` for data, `schema:CreativeWork` for a codebook, methods document or quality report, `schema:MediaObject` for a browse image. A part may carry its own `schema:distribution`, and may be typed `schema:DataDownload`; an archive part may not.
+
+**Collections.** A dataset with `schema:hasPart` is a collection, so its `@type` also includes `schema:Collection`; so does a part that has parts of its own. A part is an `@id` reference or an inline resource typed as `schema:CreativeWork` or one of its subclasses, and every inline part must be reachable:
+
+* a `schema:Dataset` part needs `@id`, `schema:name`, `schema:identifier`, `schema:license` or `schema:conditionsOfAccess`, and `schema:distribution` or `schema:url`. It needs no catalogue record;
+* any other part needs `schema:url` or `schema:distribution`, or `schema:contentUrl` where it is itself a `schema:DataDownload`.
+
+The parts of a part follow the same rules, except inside a download bundle (a part typed `schema:DataDownload`), whose component files have no address of their own.
 
 Where parts are under separate stewardship, put `schema:provider`, `schema:conditionsOfAccess` and `schema:dateModified` **on each part**, since those are exactly what differ and what a consumer needs before planning access.
 
@@ -134,7 +141,7 @@ A component file inside an archive (bundle) distribution: an item of that distri
 |-|-|-|
 |`@type`|**Required**, repeatable|array of string containing `schema:MediaObject`|
 |`schema:name`|**Required**|string|
-|`schema:encodingFormat`|**Required**, repeatable|array of string|
+|`schema:encodingFormat`|Optional, repeatable|array of string|
 |`schema:description`|Optional|string|
 |`schema:additionalType`|Optional, repeatable|array of string or `schema:DefinedTerm`|
 |`schema:contentSize`|Optional|string|
@@ -169,7 +176,7 @@ A component file inside an archive (bundle) distribution: an item of that distri
 
 ### schema:encodingFormat
 
-* **Cardinality:** Required, Repeatable
+* **Cardinality:** Optional, Repeatable
 * **Content:** array of string
 * **Description:** Type(s) of the media object. MIME type is expected, other classifiers  may be included
 
@@ -283,7 +290,7 @@ The checksum of a component file, used for integrity verification: the value of 
 |-|-|-|
 |`@type`|**Required**, repeatable|array of string containing `spdx:Checksum`|
 |`spdx:algorithm`|**Required**|string|
-|`spdx:checksumValue`|**Required**|string|
+|`spdx:checksumValue`|**Required**|string of hexadecimal digits|
 
 ### @type
 
@@ -300,8 +307,8 @@ The checksum of a component file, used for integrity verification: the value of 
 ### spdx:checksumValue
 
 * **Cardinality:** Required
-* **Content:** string
-* **Description:** the checksum string.
+* **Content:** string of hexadecimal digits
+* **Description:** the checksum, written as hexadecimal digits (`0-9`, `a-f`, `A-F`).
 
 # Value types
 
