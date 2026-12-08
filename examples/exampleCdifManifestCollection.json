@@ -1,5 +1,6 @@
 {
   "@context": {
+    "dcat": "http://www.w3.org/ns/dcat#",
     "schema": "http://schema.org/",
     "dcterms": "http://purl.org/dc/terms/",
     "ex": "https://example.org/"
@@ -8,6 +9,10 @@
   "@id": "ex:collection/river-survey",
   "schema:name": "River survey collection",
   "schema:subjectOf": {
+    "@id": "ex:metadata/river-survey",
+    "@type": ["schema:Dataset"],
+    "schema:additionalType": [{"@id": "dcat:CatalogRecord"}],
+    "schema:about": {"@id": "ex:collection/river-survey"},
     "dcterms:conformsTo": [
       { "@id": "https://w3id.org/cdif/manifest/2.0" }
     ]
