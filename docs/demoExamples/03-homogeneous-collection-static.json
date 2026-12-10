@@ -76,7 +76,7 @@
             "@type": [
               "cdi:DimensionComponent"
             ],
-            "cdif:isDefinedByVariable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@id": "ex:structure/ct-slice/rv/row",
               "@type": [
                 "cdi:RepresentedVariable"
@@ -92,7 +92,7 @@
             "@type": [
               "cdi:DimensionComponent"
             ],
-            "cdif:isDefinedByVariable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@id": "ex:structure/ct-slice/rv/column",
               "@type": [
                 "cdi:RepresentedVariable"
@@ -108,7 +108,7 @@
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedByVariable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@id": "ex:structure/ct-slice/rv/attenuation",
               "@type": [
                 "cdi:RepresentedVariable"
