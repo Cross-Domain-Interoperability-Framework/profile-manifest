@@ -7,7 +7,8 @@
   },
   "@id": "ex:dataset/soil-survey-2024",
   "@type": [
-    "schema:Dataset"
+    "schema:Dataset",
+    "schema:Collection"
   ],
   "schema:name": "Regional soil survey 2024 — complete package",
   "schema:identifier": [
@@ -171,6 +172,7 @@
       ],
       "schema:name": "Browse image",
       "schema:description": "Sample-location map, for display in a catalog.",
+      "schema:url": "https://example.org/soil/2024/browse.png",
       "schema:contentUrl": "https://example.org/soil/2024/browse.png",
       "schema:encodingFormat": [
         "image/png"

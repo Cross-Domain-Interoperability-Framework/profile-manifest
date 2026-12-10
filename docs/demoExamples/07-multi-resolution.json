@@ -7,7 +7,8 @@
   },
   "@id": "ex:dataset/climate-normals",
   "@type": [
-    "schema:Dataset"
+    "schema:Dataset",
+    "schema:Collection"
   ],
   "schema:name": "Climate normals at four aggregations",
   "schema:identifier": [

@@ -110,9 +110,6 @@
         "@id": "https://w3id.org/cdif/core/2.0"
       },
       {
-        "@id": "https://w3id.org/cdif/discovery/2.0"
-      },
-      {
         "@id": "https://w3id.org/cdif/manifest/2.0"
       }
     ]

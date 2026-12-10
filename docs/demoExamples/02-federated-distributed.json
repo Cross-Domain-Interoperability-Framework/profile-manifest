@@ -7,7 +7,8 @@
   },
   "@id": "ex:dataset/climate-ensemble",
   "@type": [
-    "schema:Dataset"
+    "schema:Dataset",
+    "schema:Collection"
   ],
   "schema:name": "Multi-node climate model ensemble",
   "schema:identifier": [
