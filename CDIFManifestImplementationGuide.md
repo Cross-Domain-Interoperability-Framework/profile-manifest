@@ -289,7 +289,7 @@ The checksum of a component file, used for integrity verification: the value of 
 |property|cardinality|content|
 |-|-|-|
 |`@type`|**Required**, repeatable|array of string containing `spdx:Checksum`|
-|`spdx:algorithm`|**Required**|string|
+|`spdx:algorithm`|**Required**|string, [object reference](#object-reference), DefinedTerm, or skos:Concept|
 |`spdx:checksumValue`|**Required**|string of hexadecimal digits|
 
 ### @type
@@ -301,7 +301,7 @@ The checksum of a component file, used for integrity verification: the value of 
 ### spdx:algorithm
 
 * **Cardinality:** Required
-* **Content:** string
+* **Content:** string, [object reference](#object-reference), DefinedTerm, or skos:Concept
 * **Description:** Name or identifier for the algorithm used to calculate the checksum.
 
 ### spdx:checksumValue

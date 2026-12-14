@@ -81,9 +81,7 @@
               "@type": [
                 "cdi:RepresentedVariable"
               ],
-              "cdif:name": [
-                "row"
-              ],
+              "schema:name": "row",
               "cdif:hasIntendedDataType": "xsd:nonNegativeInteger"
             }
           },
@@ -97,9 +95,7 @@
               "@type": [
                 "cdi:RepresentedVariable"
               ],
-              "cdif:name": [
-                "column"
-              ],
+              "schema:name": "column",
               "cdif:hasIntendedDataType": "xsd:nonNegativeInteger"
             }
           },
@@ -113,9 +109,7 @@
               "@type": [
                 "cdi:RepresentedVariable"
               ],
-              "cdif:name": [
-                "attenuation"
-              ],
+              "schema:name": "attenuation",
               "cdif:hasIntendedDataType": "xsd:unsignedShort"
             }
           }

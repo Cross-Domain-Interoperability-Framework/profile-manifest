@@ -39,7 +39,7 @@
           "schema:name": "Technical University of Munich",
           "schema:url": "https://www.tum.de"
         },
-        "schema:alternateName": "warmuth",
+        "schema:alternateName": ["warmuth"],
         "schema:familyName": "Warmuth",
         "schema:givenName": "Kilian",
         "schema:name": "Kilian Warmuth"
@@ -58,7 +58,7 @@
           "schema:name": "Technical University of Munich",
           "schema:url": "https://www.tum.de"
         },
-        "schema:alternateName": "erhauser",
+        "schema:alternateName": ["erhauser"],
         "schema:familyName": "Hauser",
         "schema:givenName": "Eric",
         "schema:name": "Eric Hauser"

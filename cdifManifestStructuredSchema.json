@@ -226,7 +226,8 @@
                               "minItems": 1
                             },
                             "spdx:algorithm": {
-                              "type": "string"
+                              "$ref": "#/$defs/CdifConceptOrTermOrString",
+                              "description": "The algorithm that produced the checksum, e.g. SHA256. One value: a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept."
                             },
                             "spdx:checksumValue": {
                               "type": "string",
@@ -341,9 +342,16 @@
                                           "cdif:displayLabel": {
                                             "type": "array",
                                             "items": {
-                                              "type": "string"
+                                              "anyOf": [
+                                                {
+                                                  "type": "string"
+                                                },
+                                                {
+                                                  "$ref": "#/$defs/LanguageTaggedValue"
+                                                }
+                                              ]
                                             },
-                                            "description": "Human-readable label(s) for display. CDIF simplification (plain string) of DDI-CDI TextMapping.displayLabel, whose model type is LabelForDisplay. Per the cdi/cdif namespace policy a structured-string type simplified to a plain string is in the cdif namespace."
+                                            "description": "Human-readable label(s) for display, each a plain string or a language-tagged value ({\"@value\", \"@language\"}, accepted since 2026-12-14). CDIF simplification of DDI-CDI TextMapping.displayLabel, whose model type is LabelForDisplay. Per the cdi/cdif namespace policy a structured-string type simplified in this way is in the cdif namespace."
                                           }
                                         }
                                       }
@@ -635,9 +643,16 @@
                                           "cdif:displayLabel": {
                                             "type": "array",
                                             "items": {
-                                              "type": "string"
+                                              "anyOf": [
+                                                {
+                                                  "type": "string"
+                                                },
+                                                {
+                                                  "$ref": "#/$defs/LanguageTaggedValue"
+                                                }
+                                              ]
                                             },
-                                            "description": "Human-readable label(s) for display. CDIF simplification (plain string) of DDI-CDI TextMapping.displayLabel, whose model type is LabelForDisplay. Per the cdi/cdif namespace policy a structured-string type simplified to a plain string is in the cdif namespace."
+                                            "description": "Human-readable label(s) for display, each a plain string or a language-tagged value ({\"@value\", \"@language\"}, accepted since 2026-12-14). CDIF simplification of DDI-CDI TextMapping.displayLabel, whose model type is LabelForDisplay. Per the cdi/cdif namespace policy a structured-string type simplified in this way is in the cdif namespace."
                                           }
                                         }
                                       }
@@ -714,17 +729,7 @@
                                 "schema:propertyID": {
                                   "type": "array",
                                   "items": {
-                                    "anyOf": [
-                                      {
-                                        "type": "string"
-                                      },
-                                      {
-                                        "$ref": "#/$defs/ObjectReference"
-                                      },
-                                      {
-                                        "$ref": "#/$defs/DefinedTerm"
-                                      }
-                                    ]
+                                    "$ref": "#/$defs/CdifConceptOrTermOrString"
                                   },
                                   "minItems": 1,
                                   "description": "identifier or name for the property concept quantified by the values in this variable slot. Multiple values can specify the property at different levels of granularity."
@@ -940,18 +945,11 @@
           "description": "string label for organization that is meaningful for human users"
         },
         "schema:alternateName": {
-          "description": "other labels by which the organization might be known. A list when there are several; a single label may be a plain string, as JSON-LD framing writes a one-item list.",
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          ]
+          "description": "other labels by which the organization might be known, as an array of strings. A single plain string was also accepted until 2026-12-14.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         },
         "schema:description": {
           "type": "string",
@@ -1000,6 +998,30 @@
               "required": [
                 "schema:identifier"
               ]
+            }
+          ]
+        }
+      ]
+    },
+    "CdifConceptOrTermOrString": {
+      "title": "CDIF Concept-or-Term-or-String",
+      "description": "Shared shape for a CDIF property that carries either a controlled-vocabulary value or a bare string label. Wraps cdifConceptOrTerm (SKOS-concept @id-ref, schema:DefinedTerm, or inline cdif:Concept) with a plain-string alternative used for legacy or single-word labels not yet bound to a vocabulary.",
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "description": "A SKOS concept identified by URI, a schema:DefinedTerm, or an inline cdif:Concept. Shared shape used wherever a CDIF property carries either a controlled-vocabulary reference or an inline concept definition.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ObjectReference",
+              "description": "reference to a skos concept for the data type"
+            },
+            {
+              "$ref": "#/$defs/DefinedTerm"
+            },
+            {
+              "$ref": "#/$defs/Concept"
             }
           ]
         }
@@ -1151,28 +1173,7 @@
               ]
             },
             {
-              "title": "CDIF Concept-or-Term-or-String",
-              "description": "Shared shape for a CDIF property that carries either a controlled-vocabulary value or a bare string label. Wraps cdifConceptOrTerm (SKOS-concept @id-ref, schema:DefinedTerm, or inline cdif:Concept) with a plain-string alternative used for legacy or single-word labels not yet bound to a vocabulary.",
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "description": "A SKOS concept identified by URI, a schema:DefinedTerm, or an inline cdif:Concept. Shared shape used wherever a CDIF property carries either a controlled-vocabulary reference or an inline concept definition.",
-                  "anyOf": [
-                    {
-                      "$ref": "#/$defs/ObjectReference",
-                      "description": "reference to a skos concept for the data type"
-                    },
-                    {
-                      "$ref": "#/$defs/DefinedTerm"
-                    },
-                    {
-                      "$ref": "#/$defs/Concept"
-                    }
-                  ]
-                }
-              ]
+              "$ref": "#/$defs/CdifConceptOrTermOrString"
             }
           ]
         },
@@ -1244,28 +1245,8 @@
           "description": "A format for number expressed as a string, or date format like YYYY/MM or MM-DD-YY."
         },
         "cdif:physicalDataType": {
-          "title": "CDIF Concept-or-Term-or-String",
-          "description": "identifier or name for the data type concept.",
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "description": "A SKOS concept identified by URI, a schema:DefinedTerm, or an inline cdif:Concept. Shared shape used wherever a CDIF property carries either a controlled-vocabulary reference or an inline concept definition.",
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/ObjectReference",
-                  "description": "reference to a skos concept for the data type"
-                },
-                {
-                  "$ref": "#/$defs/DefinedTerm"
-                },
-                {
-                  "$ref": "#/$defs/Concept"
-                }
-              ]
-            }
-          ]
+          "$ref": "#/$defs/CdifConceptOrTermOrString",
+          "description": "identifier or name for the data type concept."
         },
         "cdif:numberPattern": {
           "type": "string",
@@ -1483,18 +1464,11 @@
                     ]
                   },
                   "schema:alternateName": {
-                    "description": "other labels by which the person might be known. A list when there are several; a single label may be a plain string, as JSON-LD framing writes a one-item list.",
-                    "anyOf": [
-                      {
-                        "type": "string"
-                      },
-                      {
-                        "type": "array",
-                        "items": {
-                          "type": "string"
-                        }
-                      }
-                    ]
+                    "description": "other labels by which the person might be known, as an array of strings. A single plain string was also accepted until 2026-12-14.",
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
                   },
                   "schema:affiliation": {
                     "$ref": "#/$defs/Organization",
@@ -1729,7 +1703,8 @@
                         "minItems": 1
                       },
                       "spdx:algorithm": {
-                        "type": "string"
+                        "$ref": "#/$defs/CdifConceptOrTermOrString",
+                        "description": "The algorithm that produced the checksum, e.g. SHA256. One value: a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept."
                       },
                       "spdx:checksumValue": {
                         "type": "string",
@@ -1798,18 +1773,11 @@
                               ]
                             },
                             "schema:alternateName": {
-                              "description": "other labels by which the person might be known. A list when there are several; a single label may be a plain string, as JSON-LD framing writes a one-item list.",
-                              "anyOf": [
-                                {
-                                  "type": "string"
-                                },
-                                {
-                                  "type": "array",
-                                  "items": {
-                                    "type": "string"
-                                  }
-                                }
-                              ]
+                              "description": "other labels by which the person might be known, as an array of strings. A single plain string was also accepted until 2026-12-14.",
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
                             },
                             "schema:affiliation": {
                               "$ref": "#/$defs/Organization",
@@ -1951,15 +1919,12 @@
                     "minItems": 1
                   },
                   "schema:serviceType": {
-                    "anyOf": [
-                      {
-                        "type": "string"
-                      },
-                      {
-                        "$ref": "#/$defs/DefinedTerm"
-                      }
-                    ],
-                    "description": "specify the kind of service. Ideally this should be a resolvable identifier. Currently there is no widely adopted registry for serviceType identifiers, in large part because services might be defined at different levels of granularity, and classifications might focus on function, data formats, thematic content, security, or other aspects of the service definition. For interoperability, there must be an external arrangement between data providers and consumers on the strings that will be used to specify service types."
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "$ref": "#/$defs/CdifConceptOrTermOrString"
+                    },
+                    "description": "specify the kind of service. An array since 2026-12-14; each item is a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept. Ideally this should be a resolvable identifier. Currently there is no widely adopted registry for serviceType identifiers, in large part because services might be defined at different levels of granularity, and classifications might focus on function, data formats, thematic content, security, or other aspects of the service definition. For interoperability, there must be an external arrangement between data providers and consumers on the strings that will be used to specify service types."
                   },
                   "schema:termsOfService": {
                     "description": "Description of access privileges required to use the API, e.g. registration, licensing, payments. Note that access constraints applying to all distributions of the resource should be specified in the access constraints for the resource description as a whole.",

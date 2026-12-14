@@ -448,9 +448,9 @@ cdifd:CDIFadditionalPropertyShape a sh:NodeShape ;
             sh:minCount 1 ;
             sh:path schema:propertyID ;
             sh:severity sh:Warning ],
-        [ sh:message "The propertyID identifies the kind of property represented. A propertyID must be a URI reference, a name string, or a schema:DefinedTerm." ;
+        [ sh:message "The propertyID identifies the kind of property represented. A propertyID must be a URI reference, a name string, a schema:DefinedTerm or a skos:Concept." ;
             sh:or ( [ sh:nodeKind sh:IRI ] [ sh:datatype xsd:string ;
-                        sh:minLength 1 ] [ sh:class schema:DefinedTerm ] ) ;
+                        sh:minLength 1 ] [ sh:class schema:DefinedTerm ] [ sh:class skos:Concept ] ) ;
             sh:path schema:propertyID ;
             sh:severity sh:Warning ],
         cdifd:additionalPropertyNameProperty ;
@@ -490,6 +490,7 @@ cdifd:checksumNode a sh:NodeShape ;
     sh:class spdx:Checksum ;
     sh:message "an spdx:checksum value must be typed spdx:Checksum." ;
     sh:property cdifd:checksumAlgorithmProperty,
+        cdifd:checksumAlgorithmValueProperty,
         cdifd:checksumValueProperty ;
     sh:targetObjectsOf spdx:checksum .
 
@@ -580,11 +581,16 @@ cdifd:tabularTextDataSetMappingsShape a sh:NodeShape ;
     sh:targetClass cdi:TabularTextDataSet .
 
 cdifd:webAPINode a sh:NodeShape ;
-    sh:property [ sh:message "A WebAPI node must specify a service type with a string, IRI, or DefinedTerm" ;
+    sh:property [ sh:message "A WebAPI node must specify a service type with a string, IRI, DefinedTerm or skos:Concept" ;
             sh:minCount 1 ;
-            sh:or ( [ sh:nodeKind sh:IRI ] [ sh:class schema:DefinedTerm ] [ sh:datatype xsd:string ;
+            sh:or ( [ sh:nodeKind sh:IRI ] [ sh:class schema:DefinedTerm ] [ sh:class skos:Concept ] [ sh:datatype xsd:string ;
                         sh:minLength 1 ] ) ;
             sh:path schema:serviceType ],
+        [ sh:message "a link or URL to a machine-actionable service distribution object should be provided if it exists" ;
+            sh:minCount 1 ;
+            sh:or ( [ sh:class schema:CreativeWork ] [ sh:nodeKind sh:IRI ] [ sh:datatype xsd:string ] ) ;
+            sh:path schema:documentation ;
+            sh:severity sh:Info ],
         [ sh:message "A WebAPI must specify terms of service (schema:termsOfService) as a string, IRI, or CreativeWork." ;
             sh:minCount 1 ;
             sh:or ( [ sh:nodeKind sh:IRI ] [ sh:datatype xsd:string ] [ sh:class schema:CreativeWork ] ) ;
@@ -592,12 +598,7 @@ cdifd:webAPINode a sh:NodeShape ;
         [ sh:message "at least one action must be provided for a webAPI distribution" ;
             sh:minCount 1 ;
             sh:or ( [ sh:class schema:Action ] [ sh:class schema:AssessAction ] [ sh:class schema:ConsumeAction ] [ sh:class schema:ControlAction ] [ sh:class schema:CreateAction ] [ sh:class schema:DeleteAction ] [ sh:class schema:FindAction ] [ sh:class schema:InteractAction ] [ sh:class schema:MoveAction ] [ sh:class schema:PlayAction ] [ sh:class schema:SearchAction ] [ sh:class schema:TransferAction ] [ sh:class schema:UpdateAction ] ) ;
-            sh:path schema:potentialAction ],
-        [ sh:message "a link or URL to a machine-actionable service distribution object should be provided if it exists" ;
-            sh:minCount 1 ;
-            sh:or ( [ sh:class schema:CreativeWork ] [ sh:nodeKind sh:IRI ] [ sh:datatype xsd:string ] ) ;
-            sh:path schema:documentation ;
-            sh:severity sh:Info ] ;
+            sh:path schema:potentialAction ] ;
     sh:targetClass schema:WebAPI .
 
 cdifd:additionalPropertyNameProperty a sh:PropertyShape ;
@@ -614,9 +615,14 @@ cdifd:affiliationProperty a sh:PropertyShape ;
     sh:severity sh:Warning .
 
 cdifd:checksumAlgorithmProperty a sh:PropertyShape ;
-    sh:datatype xsd:string ;
-    sh:message "an spdx:Checksum must give its spdx:algorithm as a string, e.g. SHA256." ;
+    sh:maxCount 1 ;
+    sh:message "an spdx:Checksum must give exactly one spdx:algorithm, e.g. SHA256." ;
     sh:minCount 1 ;
+    sh:path spdx:algorithm .
+
+cdifd:checksumAlgorithmValueProperty a sh:PropertyShape ;
+    sh:message "spdx:algorithm must be a string, an IRI, a schema:DefinedTerm or a skos:Concept." ;
+    sh:or ( [ sh:datatype xsd:string ] [ sh:nodeKind sh:IRI ] [ sh:class schema:DefinedTerm ] [ sh:class skos:Concept ] ) ;
     sh:path spdx:algorithm .
 
 cdifd:checksumValueProperty a sh:PropertyShape ;
