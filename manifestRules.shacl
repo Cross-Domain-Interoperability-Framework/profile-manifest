@@ -347,6 +347,8 @@ cdifd:CDIFManifestConformsToShape a sh:NodeShape ;
                       schema:additionalType dcat:CatalogRecord .
                 { ?this schema:about ?resource } UNION { ?resource schema:subjectOf ?this }
                 ?resource a schema:Dataset .
+                { ?resource schema:hasPart ?part }
+                UNION { ?resource schema:distribution ?dist . ?dist schema:hasPart ?part }
             }
         """ ] .
 
