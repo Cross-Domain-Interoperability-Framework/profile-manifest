@@ -97,6 +97,58 @@ cdifd:CDIFCollectionDownloadHasPartShape a sh:NodeShape ;
             }
         """ ] .
 
+cdifd:CDIFCollectionMemberShape a sh:NodeShape ;
+    sh:message "A Dataset that is part of a collection must have an @id that is a URI (IRI)" ;
+    sh:nodeKind sh:IRI ;
+    sh:property [ sh:message "A dataset that is part of a collection must have a schema:identifier, a string or a schema:PropertyValue." ;
+            sh:minCount 1 ;
+            sh:or ( [ sh:datatype xsd:string ] [ sh:class schema:PropertyValue ] ) ;
+            sh:path schema:identifier ],
+        [ sh:datatype xsd:string ;
+            sh:message "A dataset that is part of a collection must have a schema:name, and it must not be empty." ;
+            sh:minCount 1 ;
+            sh:minLength 1 ;
+            sh:path schema:name ],
+        [ sh:message "A dataset that is part of a collection must state schema:license or schema:conditionsOfAccess." ;
+            sh:minCount 1 ;
+            sh:path [ sh:alternativePath ( schema:license schema:conditionsOfAccess ) ] ],
+        [ sh:message "A dataset that is part of a collection must be reachable: schema:url (landing page) or schema:distribution (download or web API)." ;
+            sh:minCount 1 ;
+            sh:path [ sh:alternativePath ( schema:url schema:distribution ) ] ],
+        [ sh:message "A description is recommended for a dataset that is part of a collection." ;
+            sh:minCount 1 ;
+            sh:path schema:description ;
+            sh:severity sh:Warning ],
+        [ sh:message "At least one creator is recommended for a dataset that is part of a collection." ;
+            sh:minCount 1 ;
+            sh:path schema:creator ;
+            sh:severity sh:Warning ],
+        [ sh:message "Keywords are recommended for a dataset that is part of a collection." ;
+            sh:minCount 1 ;
+            sh:path schema:keywords ;
+            sh:severity sh:Warning ] ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:select """
+        PREFIX schema: <http://schema.org/>
+        PREFIX dcat: <http://www.w3.org/ns/dcat#>
+        SELECT DISTINCT ?this
+        WHERE {
+          ?this a schema:Dataset .
+          MINUS { ?this schema:additionalType dcat:CatalogRecord . }
+          ?coll schema:hasPart ?this .
+          { ?coll a schema:Dataset } UNION { ?coll a schema:Collection }
+          FILTER NOT EXISTS { ?coll a schema:DataDownload }
+          FILTER( EXISTS { ?coll schema:subjectOf ?collRecord } || NOT EXISTS { ?this schema:subjectOf ?ownRecord } )
+          # Not a file inside a download bundle, at any depth: below a
+          # schema:distribution or a schema:DataDownload through schema:hasPart
+          # (as cdifCore's CDIFDatasetMandatoryShape).
+          FILTER NOT EXISTS {
+            ?bundle schema:hasPart+ ?this .
+            { ?dsd schema:distribution ?bundle } UNION { ?bundle a schema:DataDownload }
+          }
+        }
+      """ ] .
+
 cdifd:CDIFCollectionPartShape a sh:NodeShape ;
     sh:message "A part must be reachable: schema:url, or schema:distribution (a download or web API), or schema:contentUrl on a part typed schema:DataDownload." ;
     sh:or ( [ sh:property [ sh:minCount 1 ;
@@ -117,6 +169,13 @@ cdifd:CDIFCollectionPartShape a sh:NodeShape ;
           FILTER NOT EXISTS { ?coll a schema:DataDownload }
           ?this ?p ?o .
           FILTER NOT EXISTS { ?this a schema:Dataset }
+          # Not a file inside a download bundle, at any depth: below a
+          # schema:distribution or a schema:DataDownload through schema:hasPart
+          # (as cdifCore's CDIFDatasetMandatoryShape).
+          FILTER NOT EXISTS {
+            ?bundle schema:hasPart+ ?this .
+            { ?dsd schema:distribution ?bundle } UNION { ?bundle a schema:DataDownload }
+          }
         }
       """ ] .
 
@@ -134,6 +193,13 @@ cdifd:CDIFCollectionTypeShape a sh:NodeShape ;
           { ?coll schema:hasPart ?this .
             { ?coll a schema:Dataset } UNION { ?coll a schema:Collection }
             FILTER NOT EXISTS { ?coll a schema:DataDownload } }
+          # Not a file inside a download bundle, at any depth: below a
+          # schema:distribution or a schema:DataDownload through schema:hasPart
+          # (as cdifCore's CDIFDatasetMandatoryShape).
+          FILTER NOT EXISTS {
+            ?bundle schema:hasPart+ ?this .
+            { ?dsd schema:distribution ?bundle } UNION { ?bundle a schema:DataDownload }
+          }
         }
       """ ] .
 
@@ -171,7 +237,7 @@ cdifd:CDIFDataDownloadContentUrlValueShape a sh:NodeShape ;
         """ ] .
 
 cdifd:CDIFDataDownloadShape a sh:NodeShape ;
-    sh:property [ sh:message "a DataDownload must have a schema:contentUrl that will get the described resource (unless it is also typed schema:Collection and lists its members in schema:hasPart, or is the schema:result of an Action)" ;
+    sh:property [ sh:message "a DataDownload must have a schema:contentUrl that will get the described resource (unless it is also typed schema:Collection, a bundle reached through the dataset's landing page, or is the schema:result of an Action)" ;
             sh:minCount 1 ;
             sh:path schema:contentUrl ] ;
     sh:target [ a sh:SPARQLTarget ;

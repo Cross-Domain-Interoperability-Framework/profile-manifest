@@ -1588,314 +1588,333 @@
           "items": {
             "anyOf": [
               {
-                "description": "schema to document file-based access to a resource via URL, based on schema.org/DataDownload",
-                "type": "object",
-                "properties": {
-                  "@id": {
-                    "type": "string"
-                  },
-                  "@type": {
-                    "type": "array",
-                    "description": "implement as array because extensions might need to add additional types",
-                    "items": {
-                      "type": "string"
-                    },
-                    "contains": {
-                      "const": "schema:DataDownload"
-                    },
-                    "minItems": 1
-                  },
-                  "schema:name": {
-                    "type": "string"
-                  },
-                  "schema:description": {
-                    "type": "string",
-                    "description": "Description of this distribution, e.g. what format, access constraints, etc."
-                  },
-                  "schema:contentUrl": {
-                    "type": "string",
-                    "format": "uri"
-                  },
-                  "schema:encodingFormat": {
-                    "type": "array",
-                    "description": "MIME type with extension; should indicate the serialization scheme in sufficient detail that machine can know how to parse.",
-                    "items": {
-                      "type": "string"
-                    }
-                  },
-                  "schema:additionalType": {
-                    "type": "array",
-                    "description": "Domain-specific type classification for this distribution: what KIND of thing the file is, beyond its MIME type. schema:encodingFormat says how to parse the bytes; this says what they are. A plain string is accepted, but a schema:DefinedTerm carrying schema:inDefinedTermSet is preferred where the value comes from a controlled vocabulary, so the vocabulary travels with the data rather than being asserted only in a profile.",
-                    "items": {
-                      "$ref": "#/$defs/additionalTypeValue"
-                    }
-                  },
-                  "schema:contentSize": {
-                    "type": "string",
-                    "description": "File size of this distribution, e.g. '2.5 MB' or a byte count. Per schema.org/contentSize."
-                  },
-                  "schema:width": {
+                "allOf": [
+                  {
+                    "description": "schema to document file-based access to a resource via URL, based on schema.org/DataDownload",
                     "type": "object",
-                    "description": "Pixel width of this distribution when it is a single raster file, as a QuantitativeValue. schema:width has schema:MediaObject in its domain. A QuantitativeValue rather than a bare number because the same property carries physical dimensions elsewhere, so the unit has to be stated. (schema:contentSize above is a plain string for historical reasons; that inconsistency is left alone rather than widened.)",
                     "properties": {
+                      "@id": {
+                        "type": "string"
+                      },
                       "@type": {
                         "type": "array",
+                        "description": "implement as array because extensions might need to add additional types",
                         "items": {
                           "type": "string"
                         },
                         "contains": {
-                          "const": "schema:QuantitativeValue"
+                          "const": "schema:DataDownload"
                         },
                         "minItems": 1
                       },
-                      "schema:value": {
-                        "type": "number",
-                        "description": "Width in pixels."
+                      "schema:name": {
+                        "type": "string"
                       },
-                      "schema:unitText": {
+                      "schema:description": {
                         "type": "string",
-                        "description": "Unit of measure, e.g. 'pixel'."
-                      }
-                    },
-                    "required": [
-                      "schema:value"
-                    ]
-                  },
-                  "schema:height": {
-                    "type": "object",
-                    "description": "Pixel height of this distribution when it is a single raster file, as a QuantitativeValue. schema:height has schema:MediaObject in its domain. A QuantitativeValue rather than a bare number because the same property carries physical dimensions elsewhere, so the unit has to be stated. (schema:contentSize above is a plain string for historical reasons; that inconsistency is left alone rather than widened.)",
-                    "properties": {
-                      "@type": {
+                        "description": "Description of this distribution, e.g. what format, access constraints, etc."
+                      },
+                      "schema:contentUrl": {
+                        "type": "string",
+                        "format": "uri"
+                      },
+                      "schema:encodingFormat": {
                         "type": "array",
+                        "description": "MIME type with extension; should indicate the serialization scheme in sufficient detail that machine can know how to parse.",
                         "items": {
                           "type": "string"
-                        },
-                        "contains": {
-                          "const": "schema:QuantitativeValue"
-                        },
-                        "minItems": 1
+                        }
                       },
-                      "schema:value": {
-                        "type": "number",
-                        "description": "Height in pixels."
-                      },
-                      "schema:unitText": {
-                        "type": "string",
-                        "description": "Unit of measure, e.g. 'pixel'."
-                      }
-                    },
-                    "required": [
-                      "schema:value"
-                    ]
-                  },
-                  "spdx:checksum": {
-                    "type": "object",
-                    "description": "A string value calculated from the content of the resource representation, used to test if content has been modified. The checksum is a property of a particular distribution/DataDownload.",
-                    "properties": {
-                      "@type": {
+                      "schema:additionalType": {
                         "type": "array",
+                        "description": "Domain-specific type classification for this distribution: what KIND of thing the file is, beyond its MIME type. schema:encodingFormat says how to parse the bytes; this says what they are. A plain string is accepted, but a schema:DefinedTerm carrying schema:inDefinedTermSet is preferred where the value comes from a controlled vocabulary, so the vocabulary travels with the data rather than being asserted only in a profile.",
                         "items": {
-                          "type": "string"
-                        },
-                        "contains": {
-                          "const": "spdx:Checksum"
-                        },
-                        "minItems": 1
+                          "$ref": "#/$defs/additionalTypeValue"
+                        }
                       },
-                      "spdx:algorithm": {
-                        "$ref": "#/$defs/CdifConceptOrTermOrString",
-                        "description": "The algorithm that produced the checksum, e.g. SHA256. One value: a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept."
-                      },
-                      "spdx:checksumValue": {
+                      "schema:contentSize": {
                         "type": "string",
-                        "pattern": "^[0-9a-fA-F]+$",
-                        "description": "The checksum as hexadecimal digits."
-                      }
-                    },
-                    "required": [
-                      "@type",
-                      "spdx:algorithm",
-                      "spdx:checksumValue"
-                    ]
-                  },
-                  "dcterms:conformsTo": {
-                    "description": "An identifier for a standard or specification that the distribution conforms to. Recommended to enable machine-actionable data access.",
-                    "type": "array",
-                    "minItems": 1,
-                    "items": {
-                      "$ref": "#/$defs/ObjectReference",
-                      "description": "uri for specification that this distribution conforms to"
-                    }
-                  },
-                  "schema:provider": {
-                    "type": "array",
-                    "description": "Party who maintains this particular distribution option for the dataset. Use this property if there are multiple distributions from different providers",
-                    "items": {
-                      "anyOf": [
-                        {
-                          "$ref": "#/$defs/ObjectReference",
-                          "description": "a identifier for an agent defined in this metadata, or externally; must be dereferenceable"
-                        },
-                        {
-                          "description": "schema for cdif profile of schema.org/Person",
-                          "type": "object",
-                          "properties": {
-                            "@id": {
+                        "description": "File size of this distribution, e.g. '2.5 MB' or a byte count. Per schema.org/contentSize."
+                      },
+                      "schema:width": {
+                        "type": "object",
+                        "description": "Pixel width of this distribution when it is a single raster file, as a QuantitativeValue. schema:width has schema:MediaObject in its domain. A QuantitativeValue rather than a bare number because the same property carries physical dimensions elsewhere, so the unit has to be stated. (schema:contentSize above is a plain string for historical reasons; that inconsistency is left alone rather than widened.)",
+                        "properties": {
+                          "@type": {
+                            "type": "array",
+                            "items": {
                               "type": "string"
                             },
-                            "@type": {
-                              "type": "array",
-                              "items": {
-                                "type": "string"
-                              },
-                              "contains": {
-                                "const": "schema:Person"
-                              },
-                              "minItems": 1
+                            "contains": {
+                              "const": "schema:QuantitativeValue"
                             },
-                            "schema:name": {
-                              "type": "string",
-                              "description": "string label for person that is meaningful for human users, should format consistently. Recommend 'Family Name, Given name' format."
+                            "minItems": 1
+                          },
+                          "schema:value": {
+                            "type": "number",
+                            "description": "Width in pixels."
+                          },
+                          "schema:unitText": {
+                            "type": "string",
+                            "description": "Unit of measure, e.g. 'pixel'."
+                          }
+                        },
+                        "required": [
+                          "schema:value"
+                        ]
+                      },
+                      "schema:height": {
+                        "type": "object",
+                        "description": "Pixel height of this distribution when it is a single raster file, as a QuantitativeValue. schema:height has schema:MediaObject in its domain. A QuantitativeValue rather than a bare number because the same property carries physical dimensions elsewhere, so the unit has to be stated. (schema:contentSize above is a plain string for historical reasons; that inconsistency is left alone rather than widened.)",
+                        "properties": {
+                          "@type": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
                             },
-                            "schema:description": {
-                              "type": "string",
-                              "description": "additional information about the agent or their relation to the described resource"
+                            "contains": {
+                              "const": "schema:QuantitativeValue"
                             },
-                            "schema:identifier": {
-                              "description": "identifier for person, recommend ORCID",
-                              "anyOf": [
-                                {
-                                  "$ref": "#/$defs/Identifier"
-                                },
-                                {
-                                  "type": "string"
-                                }
-                              ]
+                            "minItems": 1
+                          },
+                          "schema:value": {
+                            "type": "number",
+                            "description": "Height in pixels."
+                          },
+                          "schema:unitText": {
+                            "type": "string",
+                            "description": "Unit of measure, e.g. 'pixel'."
+                          }
+                        },
+                        "required": [
+                          "schema:value"
+                        ]
+                      },
+                      "spdx:checksum": {
+                        "type": "object",
+                        "description": "A string value calculated from the content of the resource representation, used to test if content has been modified. The checksum is a property of a particular distribution/DataDownload.",
+                        "properties": {
+                          "@type": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
                             },
-                            "schema:alternateName": {
-                              "description": "other labels by which the person might be known, as an array of strings. A single plain string was also accepted until 2026-12-14.",
-                              "type": "array",
-                              "items": {
-                                "type": "string"
-                              }
+                            "contains": {
+                              "const": "spdx:Checksum"
                             },
-                            "schema:affiliation": {
-                              "$ref": "#/$defs/Organization",
-                              "description": "if affiliation is present, value must be a schema:Organization."
+                            "minItems": 1
+                          },
+                          "spdx:algorithm": {
+                            "$ref": "#/$defs/CdifConceptOrTermOrString",
+                            "description": "The algorithm that produced the checksum, e.g. SHA256. One value: a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept."
+                          },
+                          "spdx:checksumValue": {
+                            "type": "string",
+                            "pattern": "^[0-9a-fA-F]+$",
+                            "description": "The checksum as hexadecimal digits."
+                          }
+                        },
+                        "required": [
+                          "@type",
+                          "spdx:algorithm",
+                          "spdx:checksumValue"
+                        ]
+                      },
+                      "dcterms:conformsTo": {
+                        "description": "An identifier for a standard or specification that the distribution conforms to. Recommended to enable machine-actionable data access.",
+                        "type": "array",
+                        "minItems": 1,
+                        "items": {
+                          "$ref": "#/$defs/ObjectReference",
+                          "description": "uri for specification that this distribution conforms to"
+                        }
+                      },
+                      "schema:provider": {
+                        "type": "array",
+                        "description": "Party who maintains this particular distribution option for the dataset. Use this property if there are multiple distributions from different providers",
+                        "items": {
+                          "anyOf": [
+                            {
+                              "$ref": "#/$defs/ObjectReference",
+                              "description": "a identifier for an agent defined in this metadata, or externally; must be dereferenceable"
                             },
-                            "schema:contactPoint": {
+                            {
+                              "description": "schema for cdif profile of schema.org/Person",
                               "type": "object",
-                              "description": "An email address or a contact web page (a form, an issue tracker), or both; at least one is required. Schema.org also allows telephone and postal contacts. A URL-only contact is ordinary in DCAT (a vcard:Kind with only vcard:hasURL), so requiring email made such records invalid.",
                               "properties": {
+                                "@id": {
+                                  "type": "string"
+                                },
                                 "@type": {
-                                  "default": [
-                                    "schema:ContactPoint"
-                                  ],
                                   "type": "array",
                                   "items": {
                                     "type": "string"
                                   },
                                   "contains": {
-                                    "const": "schema:ContactPoint"
+                                    "const": "schema:Person"
                                   },
                                   "minItems": 1
                                 },
-                                "schema:email": {
+                                "schema:name": {
                                   "type": "string",
-                                  "pattern": "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$"
+                                  "description": "string label for person that is meaningful for human users, should format consistently. Recommend 'Family Name, Given name' format."
                                 },
-                                "schema:url": {
+                                "schema:description": {
                                   "type": "string",
-                                  "format": "uri"
+                                  "description": "additional information about the agent or their relation to the described resource"
+                                },
+                                "schema:identifier": {
+                                  "description": "identifier for person, recommend ORCID",
+                                  "anyOf": [
+                                    {
+                                      "$ref": "#/$defs/Identifier"
+                                    },
+                                    {
+                                      "type": "string"
+                                    }
+                                  ]
+                                },
+                                "schema:alternateName": {
+                                  "description": "other labels by which the person might be known, as an array of strings. A single plain string was also accepted until 2026-12-14.",
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                "schema:affiliation": {
+                                  "$ref": "#/$defs/Organization",
+                                  "description": "if affiliation is present, value must be a schema:Organization."
+                                },
+                                "schema:contactPoint": {
+                                  "type": "object",
+                                  "description": "An email address or a contact web page (a form, an issue tracker), or both; at least one is required. Schema.org also allows telephone and postal contacts. A URL-only contact is ordinary in DCAT (a vcard:Kind with only vcard:hasURL), so requiring email made such records invalid.",
+                                  "properties": {
+                                    "@type": {
+                                      "default": [
+                                        "schema:ContactPoint"
+                                      ],
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      },
+                                      "contains": {
+                                        "const": "schema:ContactPoint"
+                                      },
+                                      "minItems": 1
+                                    },
+                                    "schema:email": {
+                                      "type": "string",
+                                      "pattern": "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$"
+                                    },
+                                    "schema:url": {
+                                      "type": "string",
+                                      "format": "uri"
+                                    }
+                                  },
+                                  "required": [
+                                    "@type"
+                                  ],
+                                  "anyOf": [
+                                    {
+                                      "required": [
+                                        "schema:email"
+                                      ]
+                                    },
+                                    {
+                                      "required": [
+                                        "schema:url"
+                                      ]
+                                    }
+                                  ]
+                                },
+                                "schema:sameAs": {
+                                  "type": "array",
+                                  "description": "other identifiers for the person",
+                                  "items": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "$ref": "#/$defs/ObjectReference"
+                                      }
+                                    ]
+                                  }
                                 }
                               },
-                              "required": [
-                                "@type"
-                              ],
-                              "anyOf": [
+                              "allOf": [
                                 {
                                   "required": [
-                                    "schema:email"
+                                    "@type"
                                   ]
                                 },
                                 {
-                                  "required": [
-                                    "schema:url"
+                                  "anyOf": [
+                                    {
+                                      "required": [
+                                        "schema:name"
+                                      ]
+                                    },
+                                    {
+                                      "required": [
+                                        "schema:identifier"
+                                      ]
+                                    }
                                   ]
                                 }
                               ]
                             },
-                            "schema:sameAs": {
-                              "type": "array",
-                              "description": "other identifiers for the person",
-                              "items": {
-                                "anyOf": [
-                                  {
-                                    "type": "string"
-                                  },
-                                  {
-                                    "$ref": "#/$defs/ObjectReference"
-                                  }
-                                ]
-                              }
-                            }
-                          },
-                          "allOf": [
                             {
-                              "required": [
-                                "@type"
-                              ]
-                            },
-                            {
-                              "anyOf": [
-                                {
-                                  "required": [
-                                    "schema:name"
-                                  ]
-                                },
-                                {
-                                  "required": [
-                                    "schema:identifier"
-                                  ]
-                                }
-                              ]
+                              "$ref": "#/$defs/Organization"
                             }
                           ]
-                        },
-                        {
-                          "$ref": "#/$defs/Organization"
                         }
-                      ]
-                    }
-                  }
-                },
-                "required": [
-                  "@type"
-                ],
-                "allOf": [
+                      }
+                    },
+                    "required": [
+                      "@type"
+                    ],
+                    "allOf": [
+                      {
+                        "if": {
+                          "not": {
+                            "type": "object",
+                            "required": [
+                              "@type"
+                            ],
+                            "properties": {
+                              "@type": {
+                                "type": "array",
+                                "contains": {
+                                  "const": "schema:Collection"
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "then": {
+                          "required": [
+                            "schema:contentUrl"
+                          ]
+                        }
+                      }
+                    ]
+                  },
                   {
                     "if": {
-                      "not": {
-                        "type": "object",
-                        "required": [
-                          "@type"
-                        ],
-                        "properties": {
-                          "@type": {
-                            "type": "array",
-                            "contains": {
-                              "const": "schema:Collection"
-                            }
+                      "required": [
+                        "@type"
+                      ],
+                      "properties": {
+                        "@type": {
+                          "type": "array",
+                          "contains": {
+                            "const": "schema:Collection"
                           }
                         }
                       }
                     },
                     "then": {
-                      "required": [
-                        "schema:contentUrl"
-                      ]
-                    },
-                    "else": {
                       "required": [
                         "schema:hasPart"
                       ]
