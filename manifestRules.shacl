@@ -390,6 +390,25 @@ cdifd:CDIFLabeledLinkShape a sh:NodeShape ;
             }
         """ ] .
 
+cdifd:CDIFLabeledLinkTypeShape a sh:NodeShape ;
+    sh:class schema:CreativeWork ;
+    sh:message "A dcat:Relationship used as a labeled link (a licence, terms of service, documentation, publishing principles, conditions of access, external definition or source) must also be typed schema:CreativeWork and carry a schema:url." ;
+    sh:severity sh:Warning ;
+    sh:target [ a sh:SPARQLTarget ;
+            sh:select """
+            PREFIX schema: <http://schema.org/>
+            PREFIX spdx: <http://spdx.org/rdf/terms#>
+            PREFIX cdif: <https://w3id.org/cdif/>
+            PREFIX prov: <http://www.w3.org/ns/prov#>
+            PREFIX dcat: <http://www.w3.org/ns/dcat#>
+            SELECT DISTINCT ?this WHERE {
+                ?s (schema:license|schema:conditionsOfAccess|schema:publishingPrinciples
+                    |schema:documentation|schema:termsOfService|spdx:license
+                    |cdif:externalDefinition|prov:wasDerivedFrom|schema:url) ?this .
+                ?this a dcat:Relationship .
+            }
+        """ ] .
+
 cdifd:CDIFLabeledLinkUrlValueShape a sh:NodeShape ;
     sh:property [ sh:datatype xsd:string ;
             sh:message "A schema:CreativeWork's schema:url should be an http(s), ftp(s), sftp, s3 or gs URL. Whether it resolves is not tested." ;
@@ -466,7 +485,7 @@ cdifd:CDIFPersonShape a sh:NodeShape ;
     sh:targetClass schema:Person .
 
 cdifd:CDIFRelationShape a sh:NodeShape ;
-    sh:message "On a dcat:Relationship, dcterms:relation names the related resource and dcat:hadRole (a skos:Concept) classifies the relation. A Relationship that also declares schema:CreativeWork is a labeled link as well, and CDIFLabeledLinkShape asks for its schema:url." ;
+    sh:message "On a dcat:Relationship, dcterms:relation names the related resource and dcat:hadRole (a skos:Concept) classifies the relation. Used as a CDIF labeled link, a Relationship must also declare schema:CreativeWork, and CDIFLabeledLinkShape asks for its schema:url." ;
     sh:property [ a sh:PropertyShape ;
             sh:maxCount 1 ;
             sh:message "dcterms:relation must be an @id reference to the related resource (recommended) or a URI-shaped string. DCMI recommends the URI form and permits the string form." ;

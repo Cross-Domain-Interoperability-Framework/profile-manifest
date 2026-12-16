@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://w3id.org/cdif/manifest/2.0/schema",
   "title": "CDIF Manifest",
-  "description": "Profile module for packages: the resources that make up a dataset and where to retrieve each of them. Marks the catalog record as conformant to the CDIF manifest spec (https://w3id.org/cdif/manifest/2.0) and declares schema:hasPart in the two places a package needs it — on the Dataset, for parts that are independently accessible at their own addresses, and on a schema:distribution item, for component files inside an archive (ZIP, etc.) that have no address of their own. Both part shapes carry schema:about, so a part that describes another — a codebook, a data dictionary, a metadata sidecar — can say which one. The base schema:distribution anyOf [DataDownload, WebAPI] contributed by cdifCore is preserved — this BB only adds property constraints, no new anyOf branch. (Merged from the previous cdifProfile/cdifArchive BB, which held only the $defs for ArchivePart; everything now lives here.)",
+  "description": "Profile module for packages: the resources that make up a dataset and where to retrieve each of them. Marks the catalog record as conformant to the CDIF manifest spec (https://w3id.org/cdif/manifest/2.0) and declares schema:hasPart in the two places a package needs it — on the Dataset, for parts that are independently accessible at their own addresses, and on a schema:distribution item, for component files inside an archive (ZIP, etc.) that have no address of their own. Both part shapes carry schema:about, so a part that describes another — a codebook, a data dictionary, a metadata sidecar — can say which one. The base schema:distribution anyOf [DataDownload, WebAPI] contributed by cdifCore is preserved — this BB only adds property constraints, no new anyOf branch.",
   "type": "object",
   "properties": {
     "@context": {
@@ -147,7 +147,7 @@
                         },
                         "schema:contentSize": {
                           "type": "string",
-                          "description": "File size of this component, preferably a byte count (e.g. '245000'); a size with a unit such as '2.5 MB' is accepted. Per schema.org/contentSize, whose domain is schema:MediaObject, which a part here is required to be. The same property as a distribution's file size (dataDownload); schema:size, which this slot used until 2026-11-30, is schema.org's property for product sizes."
+                          "description": "File size of this component, preferably a byte count (e.g. '245000'); a size with a unit such as '2.5 MB' is accepted. Per schema.org/contentSize, whose domain is schema:MediaObject, which a part here is required to be. The same property as a distribution's file size (dataDownload)."
                         },
                         "schema:width": {
                           "type": "object",
@@ -173,6 +173,7 @@
                             }
                           },
                           "required": [
+                            "@type",
                             "schema:value"
                           ]
                         },
@@ -200,6 +201,7 @@
                             }
                           },
                           "required": [
+                            "@type",
                             "schema:value"
                           ]
                         },
@@ -263,7 +265,7 @@
                       },
                       "then": {
                         "title": "Data Cube Type",
-                        "description": "Multi-dimensional data cube structure using DDI-CDI. Typed as ada:dataCube and cdi:StructuredDataSet per CDIF 2026 alignment.",
+                        "description": "Multi-dimensional data cube structure using DDI-CDI. Typed as cdi:StructuredDataSet per CDIF 2026 alignment.",
                         "type": "object",
                         "properties": {
                           "@type": {
@@ -278,7 +280,7 @@
                           "cdif:hasPhysicalMapping": {
                             "type": "array",
                             "minItems": 1,
-                            "description": "Links variables to their physical representation in this dataset. Required, with at least one mapping (review A2, 2026-12-03).",
+                            "description": "Links variables to their physical representation in this dataset. Required, with at least one mapping.",
                             "items": {
                               "allOf": [
                                 {
@@ -351,7 +353,7 @@
                                                 }
                                               ]
                                             },
-                                            "description": "Human-readable label(s) for display, each a plain string or a language-tagged value ({\"@value\", \"@language\"}, accepted since 2026-12-14). CDIF simplification of DDI-CDI TextMapping.displayLabel, whose model type is LabelForDisplay. Per the cdi/cdif namespace policy a structured-string type simplified in this way is in the cdif namespace."
+                                            "description": "Human-readable label(s) for display, each a plain string or a language-tagged value ({\"@value\", \"@language\"}). CDIF simplification of DDI-CDI TextMapping.displayLabel, whose model type is LabelForDisplay. Per the cdi/cdif namespace policy a structured-string type simplified in this way is in the cdif namespace."
                                           }
                                         }
                                       }
@@ -481,7 +483,7 @@
                                 "items": {
                                   "type": "string"
                                 },
-                                "description": "Allowed line terminators, in order. No default -- the [CRLF, LF] this description named until 2026-12-01 came from CSVW and DDI-CDI defines none (review G6)."
+                                "description": "Allowed line terminators, in order. No default -- DDI-CDI defines none."
                               },
                               "cdif:nullSequence": {
                                 "type": "string",
@@ -501,7 +503,7 @@
                               },
                               "cdif:skipInitialSpace": {
                                 "type": "boolean",
-                                "description": "Whether whitespace at the start of a value is ignored. No default -- DDI-CDI defines none and quotes two sources that disagree (CSVW false, Frictionless CSV Dialect true); the default of true this carried until 2026-12-01 picked one silently (review G6)."
+                                "description": "Whether whitespace at the start of a value is ignored. No default -- DDI-CDI defines none and quotes two sources that disagree (CSVW false, Frictionless CSV Dialect true)."
                               },
                               "cdif:skipRows": {
                                 "type": "integer",
@@ -514,7 +516,7 @@
                                   "Ltr",
                                   "Rtl"
                                 ],
-                                "description": "Direction in which columns are arranged in each row (DDI-CDI TabularTextDataSet.tableDirection, TableDirectionValues enumeration). No default; the Auto this carried until 2026-12-01 is not defined by DDI-CDI (review G6)."
+                                "description": "Direction in which columns are arranged in each row (DDI-CDI TabularTextDataSet.tableDirection, TableDirectionValues enumeration). No default."
                               },
                               "cdif:textDirection": {
                                 "type": "string",
@@ -588,7 +590,7 @@
                           },
                           "cdif:hasPhysicalMapping": {
                             "type": "array",
-                            "description": "Links variables to their physical representation in this dataset. An item typed cdif:TextMapping or cdif:LocatorMapping is also held to that specialization (review K2, 2026-12-01); before, only the base was applied and a TextMapping's own properties went unchecked.",
+                            "description": "Links variables to their physical representation in this dataset. An item typed cdif:TextMapping or cdif:LocatorMapping is also held to that specialization.",
                             "items": {
                               "allOf": [
                                 {
@@ -652,7 +654,7 @@
                                                 }
                                               ]
                                             },
-                                            "description": "Human-readable label(s) for display, each a plain string or a language-tagged value ({\"@value\", \"@language\"}, accepted since 2026-12-14). CDIF simplification of DDI-CDI TextMapping.displayLabel, whose model type is LabelForDisplay. Per the cdi/cdif namespace policy a structured-string type simplified in this way is in the cdif namespace."
+                                            "description": "Human-readable label(s) for display, each a plain string or a language-tagged value ({\"@value\", \"@language\"}). CDIF simplification of DDI-CDI TextMapping.displayLabel, whose model type is LabelForDisplay. Per the cdi/cdif namespace policy a structured-string type simplified in this way is in the cdif namespace."
                                           }
                                         }
                                       }
@@ -709,7 +711,7 @@
                             }
                           },
                           "schema:additionalProperty": {
-                            "description": "Soft-typed extension properties. The row and column counts live here rather than as bare properties, so that each carries a schema:propertyID identifying the concept it quantifies - DDI Discovery caseQuantity for the row count and variableQuantity for the column count. As bare unprefixed `countRows`/`countColumns` they were the only two properties on this class with no namespace and no definition, so nothing said what they meant or tied them to a vocabulary.",
+                            "description": "Soft-typed extension properties. The row and column counts live here rather than as bare properties, so that each carries a schema:propertyID identifying the concept it quantifies - DDI Discovery caseQuantity for the row count and variableQuantity for the column count.",
                             "type": "array",
                             "items": {
                               "type": "object",
@@ -768,6 +770,7 @@
                                 }
                               },
                               "required": [
+                                "@type",
                                 "schema:name",
                                 "schema:value"
                               ]
@@ -832,7 +835,7 @@
   },
   "$defs": {
     "Identifier": {
-      "description": "Properties for a schema.org identifier (schema:PropertyValue pattern).\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:Identifier / schema:PropertyValue is represented by a single attribute\nof that class type. This block is the schema:PropertyValue object: @type and\nschema:value or schema:url are required. A plain string is accepted only where\nthe using schema adds its own string branch, as cdifCore does for the\nDataset's schema:identifier (review IG-1.5-schemaIdentifier).\n",
+      "description": "Properties for a schema.org identifier (schema:PropertyValue pattern).\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:Identifier / schema:PropertyValue is represented by a single attribute\nof that class type. This block is the schema:PropertyValue object: @type and\nschema:value or schema:url are required. A plain string is accepted only where\nthe using schema adds its own string branch, as cdifCore does for the\nDataset's schema:identifier.\n",
       "type": "object",
       "properties": {
         "@type": {
@@ -863,6 +866,7 @@
         "schema:url": {
           "type": "string",
           "format": "uri",
+          "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$",
           "description": "web-resolveable string for the identifier; host name part is location of a resolver that will return some representation for the given identifier value. E.g. https://doi.org/10.5066/F7VX0DMQ "
         }
       },
@@ -910,24 +914,13 @@
           "type": "string"
         },
         "@type": {
+          "description": "Must include schema:Organization. Other type tokens may sit beside it, for example a more specific kind of organization such as schema:FundingAgency, schema:Consortium or schema:ResearchOrganization; that kind may be given in schema:additionalType instead.",
           "default": [
             "schema:Organization"
           ],
           "type": "array",
           "items": {
-            "type": "string",
-            "enum": [
-              "schema:Organization",
-              "schema:FundingAgency",
-              "schema:Consortium",
-              "schema:Corporation",
-              "schema:EducationalOrganization",
-              "schema:FundingScheme",
-              "schema:GovernmentOrganization",
-              "schema:NGO",
-              "schema:Project",
-              "schema:ResearchOrganization"
-            ]
+            "type": "string"
           },
           "contains": {
             "const": "schema:Organization"
@@ -945,7 +938,7 @@
           "description": "string label for organization that is meaningful for human users"
         },
         "schema:alternateName": {
-          "description": "other labels by which the organization might be known, as an array of strings. A single plain string was also accepted until 2026-12-14.",
+          "description": "other labels by which the organization might be known, as an array of strings.",
           "type": "array",
           "items": {
             "type": "string"
@@ -1056,7 +1049,7 @@
           ]
         },
         "schema:inDefinedTermSet": {
-          "description": "The controlled vocabulary responsible for this keyword, as EITHER a plain URI string identifying the vocabulary, OR an object reference ({\"@id\": \"<uri>\"}) to a vocabulary defined elsewhere in the document. Both forms are already in use across CDIF profiles and downstream ADA building blocks; permitting only the string form made the object form - the natural JSON-LD spelling of a reference - invalid, while this class's own union-type policy above explicitly anticipates both.",
+          "description": "The controlled vocabulary responsible for this keyword, as EITHER a plain URI string identifying the vocabulary, OR an object reference ({\"@id\": \"<uri>\"}) to a vocabulary defined elsewhere in the document. Both forms are already in use across CDIF profiles and downstream ADA building blocks.",
           "anyOf": [
             {
               "type": "string"
@@ -1110,11 +1103,11 @@
       ]
     },
     "Reference": {
-      "description": "Schema for a labeled link, a profile of schema.org/CreativeWork: a resolvable URL with an optional name and description. Optionally carries the DCAT relation surface (dcat:hadRole, dcterms:relation) for a link that expresses a typed relationship rather than a plain reference.\nThose two properties were a separate block, cdifDataType/cdifReference, which was an allOf of this schema plus exactly those two optional properties and nothing else -- its dcat:Relationship co-type mandate had already been removed because it made every labeled link unsatisfiable and broke every schema:license example that followed schema.org's own advice. Since both are optional, folding them in here changes no document's validity while removing a block and five levels of $defs/Reference indirection. cdifReference was retired 2026-09-23.",
+      "description": "Schema for a labeled link, a profile of schema.org/CreativeWork: a resolvable URL (schema:url, required) with an optional name and description. @type must contain schema:CreativeWork, and that is the only type required; other types may be declared beside it. Optionally carries the DCAT relation surface (dcat:hadRole, dcterms:relation) for a link that also expresses a typed relationship; such a link may add dcat:Relationship to @type, but a node typed dcat:Relationship alone is not a labeled link and does not validate.",
       "type": "object",
       "properties": {
         "@type": {
-          "description": "Either construct, or both. A labeled link is a schema:CreativeWork at a URL; a dcat:Relationship is DCAT's association class for a typed relation to another resource. A node may declare both -- CDIF's own relation examples do -- but NEITHER IS REQUIRED TO ACCOMPANY THE OTHER.\nThat is the whole point of the anyOf. Until 2026-09-08 this block's Relation half required contains: dcat:Relationship while the labeled-link half required contains: schema:CreativeWork, and under allOf both applied to every instance, so an ordinary labeled link was unsatisfiable. Of profile-core's licenses the 29 plain strings and 1 @id-reference passed while the 10 that followed schema.org's own recommendation -- \"use schema:CreativeWork to provide a label (name) for the license\" -- failed. 412782113 fixed that by deleting the dcat:Relationship mandate outright, which left the JSON Schema with no notion of dcat:Relationship at all while rules.shacl went on targeting it as a class. A pure DCAT relation then met a SHACL requirement with no schema counterpart. This anyOf restores the type to the schema WITHOUT restoring the conjunction.",
+          "description": "Must contain schema:CreativeWork: a labeled link is a work at a URL. Other types may be listed beside it. A link that also expresses a DCAT relation may add dcat:Relationship, with dcat:hadRole and dcterms:relation; a node typed dcat:Relationship alone is not a labeled link.",
           "default": [
             "schema:CreativeWork"
           ],
@@ -1123,18 +1116,9 @@
             "type": "string"
           },
           "minItems": 1,
-          "anyOf": [
-            {
-              "contains": {
-                "const": "schema:CreativeWork"
-              }
-            },
-            {
-              "contains": {
-                "const": "dcat:Relationship"
-              }
-            }
-          ]
+          "contains": {
+            "const": "schema:CreativeWork"
+          }
         },
         "schema:name": {
           "type": "string"
@@ -1144,10 +1128,11 @@
         },
         "schema:url": {
           "type": "string",
-          "format": "uri"
+          "format": "uri",
+          "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$"
         },
         "dcat:hadRole": {
-          "description": "Role of the related resource. Present only on a link that expresses a relationship; a plain labeled link such as a license omits it.\nDCAT's declared range is dcat:Role (dcat.ttl: rdfs:range dcat:Role, and dcat:Role rdfs:subClassOf skos:Concept), so the DCAT-native form is a node typed dcat:Role. That form was NOT accepted here before 2026-10-01: this property was cdifConceptOrTermOrString alone, which matches a bare string, a sealed @id reference, a schema:DefinedTerm or a skos:Concept -- none of which a dcat:Role-typed node satisfies, because JSON Schema does no subclass reasoning.\ndcat:Role is added as a branch rather than replacing the others, so the DCAT-native form becomes valid without invalidating anything already written. Note this leaves CDIF LOOSER than DCAT, deliberately: DCAT's range is dcat:Role alone, and CDIF also accepts a plain skos:Concept, a DefinedTerm, an @id reference and a string. That is the same both-forms stance taken on dcterms:relation, and it is a choice rather than an oversight -- do not read the extra branches as something not yet tightened.",
+          "description": "Role of the related resource. Present only on a link that expresses a relationship; a plain labeled link such as a license omits it.\nDCAT's declared range is dcat:Role (dcat.ttl: rdfs:range dcat:Role, and dcat:Role rdfs:subClassOf skos:Concept), so the DCAT-native form is a node typed dcat:Role. It is a branch of its own beside cdifConceptOrTermOrString, which matches a bare string, a sealed @id reference, a schema:DefinedTerm or a skos:Concept -- none of which a dcat:Role-typed node satisfies, because JSON Schema does no subclass reasoning.\nNote this leaves CDIF LOOSER than DCAT, deliberately: DCAT's range is dcat:Role alone, and CDIF also accepts a plain skos:Concept, a DefinedTerm, an @id reference and a string. That is the same both-forms stance taken on dcterms:relation, and it is a choice rather than an oversight -- do not read the extra branches as something not yet tightened.",
           "anyOf": [
             {
               "description": "A dcat:Role -- DCAT's declared range for dcat:hadRole. Defined inline rather than as its own building block because nothing else in the register needs it yet; dcat:hadRole's domain is owl:unionOf [prov:Attribution, dcat:Relationship], so promote it to a block if a qualified attribution ever needs the same shape.\ndcat:Role rdfs:subClassOf skos:Concept, so the skos:prefLabel / skos:inScheme furniture of a concept is permitted alongside; it is not required here because DCAT states no cardinality constraints on the class -- dcat.ttl declares no rdfs:subClassOf and no owl:Restriction on dcat:Relationship, and the \"mandatory\" wording in the DCAT-3 document is prose in the spec tables rather than an axiom in the vocabulary.",
@@ -1178,41 +1163,22 @@
           ]
         },
         "dcterms:relation": {
-          "description": "The related resource -- the DCAT canonical pointer to what is being related to, which is distinct from schema:url, the presentation URL of the link itself.\nAn @id reference is the RECOMMENDED form and a string is permitted, which is DCMI's own position: \"Recommended practice is to identify the related resource by means of a URI. If this is not possible or feasible, a string conforming to a formal identification system may be provided.\" DCMI declares no rdfs:range for this property, and of the 13 DCMI properties carrying an \"intended to be used with non-literal values\" restriction, this is deliberately not one. dcat.ttl does not re-declare or constrain it at all -- the only triple mentioning it in the whole DCAT vocabulary is `dcat:distribution rdfs:subPropertyOf dcterms:relation`.\nSo objectReference-only would be stricter than both DCAT and DCMI and would reject a form the specification sanctions. The anyOf matches how schema:additionalType is handled here: both forms valid, the object form used in examples and required only where a `contains` pins a specific value.\nIt was string-only until 2026-10-01, which rejected the @id form outright. Reported from outside by a PSDI validator taking a things-not-strings approach (profile-core#16): their DCAT catalogue mirrors the DCAT-3 spec examples and wrote {\"@id\": ...}, which failed both layers -- while CDIF's own documented URI serialization policy (agents.md) says URI values SHOULD be {\"@id\": ...}. The register required the one form its own policy argues against.",
+          "description": "The related resource -- the DCAT canonical pointer to what is being related to, which is distinct from schema:url, the presentation URL of the link itself.\nAn @id reference is the RECOMMENDED form and a string is permitted, which is DCMI's own position: \"Recommended practice is to identify the related resource by means of a URI. If this is not possible or feasible, a string conforming to a formal identification system may be provided.\" DCMI declares no rdfs:range for this property, and of the 13 DCMI properties carrying an \"intended to be used with non-literal values\" restriction, this is deliberately not one. dcat.ttl does not re-declare or constrain it at all -- the only triple mentioning it in the whole DCAT vocabulary is `dcat:distribution rdfs:subPropertyOf dcterms:relation`.\nSo objectReference-only would be stricter than both DCAT and DCMI and would reject a form the specification sanctions. The anyOf matches how schema:additionalType is handled here: both forms valid, the object form used in examples and required only where a `contains` pins a specific value.",
           "anyOf": [
             {
               "$ref": "#/$defs/ObjectReference"
             },
             {
               "type": "string",
-              "format": "uri"
+              "format": "uri",
+              "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$"
             }
           ]
         }
       },
       "required": [
-        "@type"
-      ],
-      "allOf": [
-        {
-          "if": {
-            "required": [
-              "@type"
-            ],
-            "properties": {
-              "@type": {
-                "contains": {
-                  "const": "schema:CreativeWork"
-                }
-              }
-            }
-          },
-          "then": {
-            "required": [
-              "schema:url"
-            ]
-          }
-        }
+        "@type",
+        "schema:url"
       ]
     },
     "CdifPhysicalMapping": {
@@ -1281,6 +1247,9 @@
           "description": "Reference to a variable defined in schema:variableMeasured."
         }
       },
+      "required": [
+        "@type"
+      ],
       "allOf": [
         {
           "if": {
@@ -1374,11 +1343,13 @@
         },
         "schema:url": {
           "type": "string",
-          "format": "uri"
+          "format": "uri",
+          "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$"
         },
         "schema:contentUrl": {
           "type": "string",
           "format": "uri",
+          "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$",
           "description": "Download address, on a part that is itself a schema:DataDownload."
         },
         "schema:identifier": {
@@ -1464,19 +1435,29 @@
                     ]
                   },
                   "schema:alternateName": {
-                    "description": "other labels by which the person might be known, as an array of strings. A single plain string was also accepted until 2026-12-14.",
+                    "description": "other labels by which the person might be known, as an array of strings.",
                     "type": "array",
                     "items": {
                       "type": "string"
                     }
                   },
                   "schema:affiliation": {
-                    "$ref": "#/$defs/Organization",
-                    "description": "if affiliation is present, value must be a schema:Organization."
+                    "description": "if affiliation is present, value must be a schema:Organization, or an array of schema:Organization.",
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/Organization"
+                      },
+                      {
+                        "type": "array",
+                        "items": {
+                          "$ref": "#/$defs/Organization"
+                        }
+                      }
+                    ]
                   },
                   "schema:contactPoint": {
                     "type": "object",
-                    "description": "An email address or a contact web page (a form, an issue tracker), or both; at least one is required. Schema.org also allows telephone and postal contacts. A URL-only contact is ordinary in DCAT (a vcard:Kind with only vcard:hasURL), so requiring email made such records invalid.",
+                    "description": "An email address or a contact web page (a form, an issue tracker), or both; at least one is required. Schema.org also allows telephone and postal contacts. A URL-only contact is ordinary in DCAT (a vcard:Kind with only vcard:hasURL), so email is not required.",
                     "properties": {
                       "@type": {
                         "default": [
@@ -1497,7 +1478,8 @@
                       },
                       "schema:url": {
                         "type": "string",
-                        "format": "uri"
+                        "format": "uri",
+                        "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$"
                       }
                     },
                     "required": [
@@ -1616,7 +1598,8 @@
                       },
                       "schema:contentUrl": {
                         "type": "string",
-                        "format": "uri"
+                        "format": "uri",
+                        "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$"
                       },
                       "schema:encodingFormat": {
                         "type": "array",
@@ -1638,7 +1621,7 @@
                       },
                       "schema:width": {
                         "type": "object",
-                        "description": "Pixel width of this distribution when it is a single raster file, as a QuantitativeValue. schema:width has schema:MediaObject in its domain. A QuantitativeValue rather than a bare number because the same property carries physical dimensions elsewhere, so the unit has to be stated. (schema:contentSize above is a plain string for historical reasons; that inconsistency is left alone rather than widened.)",
+                        "description": "Pixel width of this distribution when it is a single raster file, as a QuantitativeValue. schema:width has schema:MediaObject in its domain. A QuantitativeValue rather than a bare number because the same property carries physical dimensions elsewhere, so the unit has to be stated.",
                         "properties": {
                           "@type": {
                             "type": "array",
@@ -1660,12 +1643,13 @@
                           }
                         },
                         "required": [
+                          "@type",
                           "schema:value"
                         ]
                       },
                       "schema:height": {
                         "type": "object",
-                        "description": "Pixel height of this distribution when it is a single raster file, as a QuantitativeValue. schema:height has schema:MediaObject in its domain. A QuantitativeValue rather than a bare number because the same property carries physical dimensions elsewhere, so the unit has to be stated. (schema:contentSize above is a plain string for historical reasons; that inconsistency is left alone rather than widened.)",
+                        "description": "Pixel height of this distribution when it is a single raster file, as a QuantitativeValue. schema:height has schema:MediaObject in its domain. A QuantitativeValue rather than a bare number because the same property carries physical dimensions elsewhere, so the unit has to be stated.",
                         "properties": {
                           "@type": {
                             "type": "array",
@@ -1687,6 +1671,7 @@
                           }
                         },
                         "required": [
+                          "@type",
                           "schema:value"
                         ]
                       },
@@ -1775,19 +1760,29 @@
                                   ]
                                 },
                                 "schema:alternateName": {
-                                  "description": "other labels by which the person might be known, as an array of strings. A single plain string was also accepted until 2026-12-14.",
+                                  "description": "other labels by which the person might be known, as an array of strings.",
                                   "type": "array",
                                   "items": {
                                     "type": "string"
                                   }
                                 },
                                 "schema:affiliation": {
-                                  "$ref": "#/$defs/Organization",
-                                  "description": "if affiliation is present, value must be a schema:Organization."
+                                  "description": "if affiliation is present, value must be a schema:Organization, or an array of schema:Organization.",
+                                  "anyOf": [
+                                    {
+                                      "$ref": "#/$defs/Organization"
+                                    },
+                                    {
+                                      "type": "array",
+                                      "items": {
+                                        "$ref": "#/$defs/Organization"
+                                      }
+                                    }
+                                  ]
                                 },
                                 "schema:contactPoint": {
                                   "type": "object",
-                                  "description": "An email address or a contact web page (a form, an issue tracker), or both; at least one is required. Schema.org also allows telephone and postal contacts. A URL-only contact is ordinary in DCAT (a vcard:Kind with only vcard:hasURL), so requiring email made such records invalid.",
+                                  "description": "An email address or a contact web page (a form, an issue tracker), or both; at least one is required. Schema.org also allows telephone and postal contacts. A URL-only contact is ordinary in DCAT (a vcard:Kind with only vcard:hasURL), so email is not required.",
                                   "properties": {
                                     "@type": {
                                       "default": [
@@ -1808,7 +1803,8 @@
                                     },
                                     "schema:url": {
                                       "type": "string",
-                                      "format": "uri"
+                                      "format": "uri",
+                                      "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$"
                                     }
                                   },
                                   "required": [
@@ -1943,7 +1939,7 @@
                     "items": {
                       "$ref": "#/$defs/CdifConceptOrTermOrString"
                     },
-                    "description": "specify the kind of service. An array since 2026-12-14; each item is a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept. Ideally this should be a resolvable identifier. Currently there is no widely adopted registry for serviceType identifiers, in large part because services might be defined at different levels of granularity, and classifications might focus on function, data formats, thematic content, security, or other aspects of the service definition. For interoperability, there must be an external arrangement between data providers and consumers on the strings that will be used to specify service types."
+                    "description": "specify the kind of service. An array; each item is a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept. Ideally this should be a resolvable identifier. Currently there is no widely adopted registry for serviceType identifiers, in large part because services might be defined at different levels of granularity, and classifications might focus on function, data formats, thematic content, security, or other aspects of the service definition. For interoperability, there must be an external arrangement between data providers and consumers on the strings that will be used to specify service types."
                   },
                   "schema:termsOfService": {
                     "description": "Description of access privileges required to use the API, e.g. registration, licensing, payments. Note that access constraints applying to all distributions of the resource should be specified in the access constraints for the resource description as a whole.",
@@ -2073,6 +2069,7 @@
                             }
                           },
                           "required": [
+                            "@type",
                             "schema:urlTemplate"
                           ]
                         },
@@ -2114,7 +2111,10 @@
                                 "$ref": "#/$defs/ObjectReference"
                               }
                             }
-                          }
+                          },
+                          "required": [
+                            "@type"
+                          ]
                         },
                         "schema:object": {
                           "type": "object",
@@ -2133,7 +2133,10 @@
                             "schema:description": {
                               "type": "string"
                             }
-                          }
+                          },
+                          "required": [
+                            "@type"
+                          ]
                         },
                         "schema:query-input": {
                           "type": "array",
@@ -2172,6 +2175,7 @@
                               }
                             },
                             "required": [
+                              "@type",
                               "schema:valueName",
                               "schema:description"
                             ]

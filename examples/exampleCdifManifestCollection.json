@@ -59,13 +59,13 @@
     },
     {
       "@id": "ex:file/site-map",
-      "@type": ["schema:DataDownload"],
+      "@type": ["schema:ImageObject"],
       "schema:name": "Site map",
-      "schema:contentUrl": "https://example.org/files/site-map.png"
+      "schema:url": "https://example.org/files/site-map.png"
     },
     {
       "@id": "ex:collection/field-photos",
-      "@type": ["schema:Collection"],
+      "@type": ["schema:CreativeWork", "schema:Collection"],
       "schema:name": "Field photographs",
       "schema:url": "https://example.org/photos",
       "schema:hasPart": [
