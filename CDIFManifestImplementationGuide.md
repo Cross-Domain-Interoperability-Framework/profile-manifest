@@ -258,13 +258,13 @@ Object that specifies a numeric value and units of measure; used for schema:widt
 
 |property|cardinality|content|
 |-|-|-|
-|`@type`|Optional, repeatable|array of string containing `schema:QuantitativeValue`|
+|`@type`|**Required**, repeatable|array of string containing `schema:QuantitativeValue`|
 |`schema:value`|Optional|number|
 |`schema:unitText`|Optional|string|
 
 ### @type
 
-* **Cardinality:** Optional, Repeatable
+* **Cardinality:** Required, Repeatable
 * **Content:** array of string
 * **Description:** must contain "schema:QuantitativeValue"
 
